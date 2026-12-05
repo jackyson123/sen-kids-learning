@@ -1,6 +1,6 @@
 # SEN 兒童學習
 
-免費、開源嘅特殊教育需要（SEN）兒童學習網頁應用程式，畀家長、老師同治療師免費使用。
+免費、開源嘅 SEN 兒童學習網頁應用程式，畀家長、老師同治療師免費使用。
 
 Free and open-source learning web app for children with special educational needs (SEN), for parents, teachers and therapists.
 
