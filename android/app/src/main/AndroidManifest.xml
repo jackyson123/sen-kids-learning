@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- 原生 WebView 包裝：網站喺 app 自己嘅 WebView 入面開，資料（星星、進度、
+             錄音、六樣新工具嘅記錄）存喺 app 自己嘅儲存空間，唔經 Chrome，
+             清 Chrome 緩存／資料唔會清走。刪 app 或者喺設定清呢個 app 嘅資料先會冇，
+             建議家長定期用 app 入面嘅匯出備份功能留底。 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- 撳 sen-kids-learning.vercel.app 嘅連結會直接開呢個 app。 -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="sen-kids-learning.vercel.app"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
+
+        <!-- 影相揀相用：將影低嘅相經 FileProvider 交畀相機 app。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.jackyson.senkidslearning.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
