@@ -12,7 +12,8 @@ android {
         targetSdk 35
         // versionName 會跟住網頁版 SEN app 嘅版本（而家係 2.4.0）。
         // versionCode 3：包裝由 TWA 改做原生 WebView（資料存喺 app 自己度，清 Chrome 唔會冇）。
-        versionCode 3
+        // versionCode 4：加入開機保護，WebView 開唔到會顯示原因，唔會即閃退。
+        versionCode 4
         versionName "2.4.0"
     }
 
