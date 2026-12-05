@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 影相揀相用：FileProvider 將影低嘅相交畀相機 app。 -->
+<paths>
+    <external-files-path name="pictures" path="Pictures/" />
+</paths>
+
+
+
+
+
