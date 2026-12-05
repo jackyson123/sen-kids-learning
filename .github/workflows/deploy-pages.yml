@@ -1,10 +1,12 @@
 name: Deploy to GitHub Pages
 
-# 每次 push 上 main，就自動將最新版 App 部署去 GitHub Pages，
-# 做 Vercel 之外嘅免費備份站。
+# 每次 push 上 main（改咗網站檔案嗰陣），就自動將最新版 App 部署去 GitHub Pages，
+# 做 Vercel 之外嘅免費備份站。android/ 係 Android app 原始碼，唔係網站內容，
+# 所以唔會觸發 Pages 部署，亦唔會上傳去 Pages。
 on:
   push:
     branches: [main]
+    paths-ignore: ['android/**']
   workflow_dispatch:
 
 permissions:
@@ -27,6 +29,8 @@ jobs:
         uses: actions/checkout@v4
       - name: 設定 Pages
         uses: actions/configure-pages@v5
+      - name: 拎走 Android 原始碼（唔係網站內容，唔上傳去 Pages）
+        run: rm -rf android
       - name: 上傳成個 repo 做網站內容
         uses: actions/upload-pages-artifact@v3
         with:
