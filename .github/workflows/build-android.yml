@@ -3,11 +3,16 @@ name: Build Android APK
 # 每次 push 到 main、改咗 android/ 入面嘅檔案（或者 workflow 檔本身），就自動 build 一個 debug APK，唔需要簽名。
 # 出嚟嘅 APK 檔案名唔會有 debug 字眼（sen-kids-learning-v<版本>.apk）。
 # 正式上架用嘅 release APK 要另外做簽名，見 android/README「正式上架步驟」。
+# Build 成功之後，順便將個 APK 上載去同版本嘅 GitHub Release（例如 v2.4.0），
+# 等家長喺 release 頁直接下載；呢步失敗唔會影響 build 本身。
 on:
   push:
     branches: [main]
     paths: ['android/**', '.github/workflows/build-android.yml']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -40,3 +45,12 @@ jobs:
           name: sen-kids-learning-apk
           path: android/sen-kids-learning-v*.apk
           if-no-files-found: error
+
+      - name: Update release asset (best effort)
+        working-directory: android
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' app/build.gradle)
+          gh release upload "v${VERSION}" "sen-kids-learning-v${VERSION}.apk" --clobber
