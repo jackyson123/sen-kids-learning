@@ -8,6 +8,7 @@ Free and open-source learning web app for children with special educational need
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
+- 📱 Android app：去 [Actions](https://github.com/jackyson123/sen-kids-learning/actions) 下載最新 APK（artifact 叫 `sen-kids-learning-apk`）；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
