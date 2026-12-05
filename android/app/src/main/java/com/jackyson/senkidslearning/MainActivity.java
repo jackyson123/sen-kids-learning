@@ -7,6 +7,7 @@ import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -29,6 +30,8 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -107,7 +110,16 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // 開機保護：如果 WebView 開唔到（例如呢部電話未有可用的 WebView），
+        // 唔好即閃退，顯示原因等家長截圖。
+        try {
+            startWebView(savedInstanceState);
+        } catch (Throwable t) {
+            showFatalError(t);
+        }
+    }
 
+    private void startWebView(Bundle savedInstanceState) {
         webView = new WebView(this);
         setContentView(webView);
 
@@ -153,6 +165,20 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         if (webView != null) webView.destroy();
         super.onDestroy();
+    }
+
+    /** 開唔到 app 嗰陣顯示原因，唔好靜靜雞閃退。 */
+    private void showFatalError(Throwable t) {
+        String reason = (t == null) ? "未知原因" : String.valueOf(t);
+        String msg = "開唔到 SEN 兒童學習。\n\n原因：\n" + reason
+                + "\n\n最常見係呢部電話未有可用的 WebView：請去 Play Store 更新 Chrome 或者「Android System WebView」，再開過。\n\n請將呢個畫面截圖畀 Muse 睇。";
+        TextView tv = new TextView(this);
+        tv.setText(msg);
+        tv.setTextSize(16);
+        tv.setPadding(48, 48, 48, 48);
+        ScrollView sv = new ScrollView(this);
+        sv.addView(tv);
+        setContentView(sv);
     }
 
     private void ensurePermissions() {
