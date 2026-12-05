@@ -8157,7 +8157,9 @@
       /* ---------- 語音辨識核心（語音答題 + 各遊戲「講出答案」掣共用） ---------- */
       var SR_CTOR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
       var activeRec = null;
-      function speechSupported(){ return !!SR_CTOR; }
+      /* 原生 app（Android WebView）有 AndroidSpeech 橋，用手機內置語音辨識；WebView 本身冇 webkitSpeechRecognition。 */
+      function nativeSpeechAvailable(){ return !!(window.AndroidSpeech && window.AndroidSpeech.isAvailable && window.AndroidSpeech.isAvailable()); }
+      function speechSupported(){ return !!SR_CTOR || nativeSpeechAvailable(); }
       function normalizeSpeechText(s){
         return String(s == null ? "" : s).toLowerCase().replace(/[\s，。．、！？!?,.;:；：「」『』"'‘’“”·・…-]/g, "");
       }
@@ -8173,12 +8175,41 @@
         return false;
       }
       function stopListening(){
+        if(window.AndroidSpeech && window.AndroidSpeech.stop){ try{ window.AndroidSpeech.stop(); }catch(e){} }
         if(activeRec){ try{ activeRec.abort(); }catch(e){} activeRec = null; }
         var mb = document.getElementById("vqMic");
         if(mb) mb.classList.remove("listening");
       }
       /* listenForAnswer(預期答案陣列, 完成cb(啱唔啱, 聽到嘅第一句), 錯誤cb(訊息)) */
       function listenForAnswer(expectedList, onDone, onError){
+        /* 原生 app：用 AndroidSpeech 橋（手機內置語音辨識），結果經 __senSpeechResult / __senSpeechError 返嚟。 */
+        if(nativeSpeechAvailable()){
+          stopListening();
+          var langN = isEn() ? "en-US" : (isCmn() ? "cmn-Hans-CN" : "yue-Hant-HK");
+          var finishedN = false;
+          window.__senSpeechResult = function(alts){
+            if(finishedN) return; finishedN = true;
+            var mb = document.getElementById("vqMic");
+            if(mb) mb.classList.remove("listening");
+            if(typeof alts === "string"){ try{ alts = JSON.parse(alts); }catch(e){ alts = []; } }
+            var heard = (alts && alts[0]) || "";
+            onDone(speechHeardMatches(alts || [], expectedList), heard);
+          };
+          window.__senSpeechError = function(code){
+            if(finishedN) return; finishedN = true;
+            var mb = document.getElementById("vqMic");
+            if(mb) mb.classList.remove("listening");
+            if(code === "not-allowed"){
+              onError(L3("開唔到咪高峰：請喺手機設定允許 SEN 兒童學習用咪，再試下。", "Microphone blocked: allow microphone access for this app in your phone settings, then try again."));
+            } else if(code === "no-speech"){
+              onError(L3("頭先聽唔清楚，大聲啲、慢慢講多次啦。", "I couldn't hear that clearly. Say it louder and slower once more."));
+            } else {
+              onError(L3("語音辨識用唔到，可以用㩒答案嘅方法照玩。", "Speech recognition is unavailable. You can still play by tapping the answers."));
+            }
+          };
+          try{ window.AndroidSpeech.start(langN); }catch(e){ window.__senSpeechError("error"); }
+          return;
+        }
         if(!SR_CTOR){
           onError(L3("呢部裝置嘅瀏覽器唔支援語音辨識，可以用㩒答案嘅方法照玩。", "This browser does not support speech recognition. You can still play by tapping the answers."));
           return;
