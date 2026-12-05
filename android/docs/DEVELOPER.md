@@ -5,7 +5,7 @@
 - App 名稱：SEN 兒童學習
 - Package：`com.jackyson.senkidslearning`
 - Start URL：https://sen-kids-learning.vercel.app/
-- 版本：versionName 跟住網頁版（而家係 2.4.0），versionCode 每次上架加 1（而家係 3：包裝由 TWA 改做原生 WebView）
+- 版本：versionName 跟住網頁版（而家係 2.4.0），versionCode 每次上架加 1（而家係 4：開機保護，WebView 開唔到會顯示原因，唔會即閃退）
 - App icon：重用網頁版 icon（三個公仔），放喺 `icon-512.png`；app 圖示只留最高解像度 `app/src/main/res/mipmap-xxxhdpi/`（系統會自動縮細，唔使五個密度都放）
 
 ## 點解用原生 WebView，唔用 TWA
