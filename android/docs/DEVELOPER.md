@@ -31,8 +31,6 @@ android/
 │       ├── java/com/jackyson/senkidslearning/MainActivity.java  WebView、語音／下載橋、影相揀相
 │       ├── AndroidManifest.xml MainActivity、權限、FileProvider
 │       └── res/                icon（mipmap）、顏色、文字、file_paths.xml
-├── .github/workflows/
-│   └── build-android.yml       每次 push 自動 build APK（檔案名冇 debug 字眼）
 ├── icon-512.png / icon-192.png  TWA 用嘅大 icon
 ├── assetlinks.json             舊 TWA 用嘅 Digital Asset Links 範本，轉咗 WebView 之後唔再需要（未填 fingerprint，留喺度備用）
 └── gradlew                     Gradle wrapper（Gradle 8.7 + AGP 8.5.2）
@@ -52,7 +50,7 @@ echo "sdk.dir=/path/to/Android/sdk" > local.properties
 
 ## GitHub Actions 自動 build
 
-每次 push 到 `main`，workflow 會自動 build APK，喺 Actions 頁面下載（artifact 叫 `sen-kids-learning-apk`，入面個檔案名係 `sen-kids-learning-v<版本>.apk`，冇 debug 字眼）。
+每次 push 到 `main` 改咗 `android/` 嘅檔案，workflow 會自動 build APK，喺 Actions 頁面下載（artifact 叫 `sen-kids-learning-apk`，入面個檔案名係 `sen-kids-learning-v<版本>.apk`，冇 debug 字眼）。workflow 檔喺 repo 根目錄 `.github/workflows/build-android.yml`——GitHub 只會執行根目錄嘅 workflow，唔會執行 `android/.github/workflows/` 入面嗰啲。
 呢個 APK 可以直接裝上電話試，但唔可以用嚟上架 Play Store。
 
 ## 正式上架步驟（要用人手做，未做）
