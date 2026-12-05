@@ -1264,7 +1264,7 @@
 
         <section class="info-sec" aria-labelledby="whyTitle">
           <h2 id="whyTitle">點解啱 SEN 小朋友用？</h2>
-          <p class="info-sub">每一個設計，都係跟住特殊學習需要小朋友嘅學習方式嚟做。</p>
+          <p class="info-sub">每一個設計，都係跟住 SEN 小朋友嘅學習方式嚟做。</p>
           <div class="feat-grid">
             <div class="feat">
               <span class="fic" style="background:var(--sun)" id="featIco1"></span>
@@ -6887,7 +6887,7 @@
         /* info sections */
         setFull("#whyTitle", "为什么适合 SEN 小朋友用？", "Why does it suit SEN children?");
         var infoSubs = document.querySelectorAll(".info-sec .info-sub");
-        if(infoSubs[0]) infoSubs[0].textContent = isEn() ? "Every part is designed around how children with special learning needs learn best." : "每一个设计，都是跟着特殊学习需要小朋友的学习方式来做的。";
+        if(infoSubs[0]) infoSubs[0].textContent = isEn() ? "Every part is designed around how children with special learning needs learn best." : "每一个设计，都是跟着 SEN 小朋友的学习方式来做的。";
         if(infoSubs[1]) infoSubs[1].textContent = isEn() ? "These children usually benefit most. Every child has their own pace — slowly is fine." : "以下小朋友通常最受惠；每个小朋友节奏都不同，慢慢来就好。";
         var FEATS = [
           ["三种语言朗读","Reading aloud in three languages","粤语、普通话、英文随时切换，每个字、每句说话都按得到来听，不识字的小朋友都玩到，不用靠家长逐句读。","Switch between Cantonese, Mandarin and English any time. Every word and sentence can be tapped to hear, so children who can't read yet can still play on their own."],
@@ -8953,8 +8953,8 @@
               var act = mb.getAttribute("data-act");
               var pp = schedState();
               if(act === "del"){ pp.sched.splice(i, 1); pp.schedDone.idx = pp.schedDone.idx.filter(function(x){ return x !== i; }).map(function(x){ return x > i ? x - 1 : x; }); }
-              if(act === "up" && i > 0){ var t1 = pp.sched[i - 1]; pp.sched[i - 1] = pp.sched[i]; pp.sched[i] = t1; }
-              if(act === "down" && i < pp.sched.length - 1){ var t2 = pp.sched[i + 1]; pp.sched[i + 1] = pp.sched[i]; pp.sched[i] = t2; }
+              if(act === "up" && i > 0){ var t1 = pp.sched[i - 1]; pp.sched[i - 1] = pp.sched[i]; pp.sched[i] = t1; pp.schedDone.idx = pp.schedDone.idx.map(function(x){ return x === i ? i - 1 : (x === i - 1 ? i : x); }); }
+              if(act === "down" && i < pp.sched.length - 1){ var t2 = pp.sched[i + 1]; pp.sched[i + 1] = pp.sched[i]; pp.sched[i] = t2; pp.schedDone.idx = pp.schedDone.idx.map(function(x){ return x === i ? i + 1 : (x === i + 1 ? i : x); }); }
               if(act === "done"){
                 var di = pp.schedDone.idx.indexOf(i);
                 if(di > -1){ pp.schedDone.idx.splice(di, 1); }
@@ -8974,7 +8974,12 @@
             var pp = schedState();
             var moved = pp.sched.splice(from, 1)[0];
             pp.sched.splice(i, 0, moved);
-            pp.schedDone.idx = [];
+            pp.schedDone.idx = pp.schedDone.idx.map(function(x){
+              if(x === from) return i;
+              if(from < i && x > from && x <= i) return x - 1;
+              if(from > i && x >= i && x < from) return x + 1;
+              return x;
+            });
             saveTools();
             renderSched();
           });
