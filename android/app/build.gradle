@@ -13,7 +13,8 @@ android {
         // versionName 會跟住網頁版 SEN app 嘅版本（而家係 2.4.0）。
         // versionCode 3：包裝由 TWA 改做原生 WebView（資料存喺 app 自己度，清 Chrome 唔會冇）。
         // versionCode 4：加入開機保護，WebView 開唔到會顯示原因，唔會即閃退。
-        versionCode 4
+        // versionCode 5：加入原生語音橋 AndroidTts（讀卡用系統語音，搵唔到廣東話聲用普通話聲頂住）。
+        versionCode 5
         versionName "2.4.0"
     }
 
