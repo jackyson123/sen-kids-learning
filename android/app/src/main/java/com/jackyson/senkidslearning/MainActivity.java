@@ -19,6 +19,8 @@ import android.provider.MediaStore;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.util.Base64;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
@@ -50,6 +52,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * 原生 WebView 包裝：SEN 兒童學習網站喺 app 自己嘅 WebView 入面開。
@@ -133,6 +136,8 @@ public class MainActivity extends AppCompatActivity {
 
         webView.addJavascriptInterface(new SpeechBridge(), "AndroidSpeech");
         webView.addJavascriptInterface(new DownloadBridge(), "AndroidDownload");
+        webView.addJavascriptInterface(new TtsBridge(), "AndroidTts");
+        initTts();
         webView.setWebViewClient(new AppWebViewClient());
         webView.setWebChromeClient(new AppWebChromeClient());
         webView.setDownloadListener(new AppDownloadListener());
@@ -164,6 +169,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (webView != null) webView.destroy();
+        try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception ignored) {}
         super.onDestroy();
     }
 
@@ -364,6 +370,69 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ---------- 語音辨識橋：畀網頁用 Android 內置 SpeechRecognizer ----------
+
+    /* ================= Android 原生語音（讀出） =================
+       WebView 嘅 speechSynthesis 喺某啲電話搵唔到廣東話聲會靜音；
+       用系統 TextToSpeech 直接讀：有廣東話聲就用廣東話，冇就用普通話聲頂住，
+       兩個都冇就回 false，等網頁自己用 speechSynthesis 再試。 */
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+
+    private void initTts() {
+        try {
+            tts = new TextToSpeech(this, status -> ttsReady = (status == TextToSpeech.SUCCESS));
+        } catch (Exception e) {
+            tts = null;
+            ttsReady = false;
+        }
+    }
+
+    private Voice pickTtsVoice(String lang) {
+        if (tts == null) return null;
+        Set<Voice> voices;
+        try { voices = tts.getVoices(); } catch (Exception e) { return null; }
+        if (voices == null || voices.isEmpty()) return null;
+        String l = (lang == null) ? "" : lang.toLowerCase();
+        boolean wantEn = l.startsWith("en");
+        boolean wantCmn = l.contains("cmn") || l.equals("zh-cn");
+        if (wantEn) {
+            for (Voice v : voices) { if ("en".equalsIgnoreCase(v.getLocale().getLanguage())) return v; }
+            return null;
+        }
+        if (!wantCmn) {
+            for (Voice v : voices) { if ("yue".equalsIgnoreCase(v.getLocale().getLanguage())) return v; }
+            for (Voice v : voices) { Locale loc = v.getLocale(); if ("zh".equalsIgnoreCase(loc.getLanguage()) && ("HK".equalsIgnoreCase(loc.getCountry()) || "TW".equalsIgnoreCase(loc.getCountry()))) return v; }
+        }
+        for (Voice v : voices) { if ("zh".equalsIgnoreCase(v.getLocale().getLanguage())) return v; }
+        return null;
+    }
+
+    private class TtsBridge {
+        @JavascriptInterface
+        public boolean isAvailable() {
+            return tts != null && ttsReady;
+        }
+
+        @JavascriptInterface
+        public boolean speak(String text, String lang, float rate) {
+            if (tts == null || !ttsReady || text == null || text.trim().isEmpty()) return false;
+            try {
+                Voice voice = pickTtsVoice(lang);
+                if (voice == null) return false;
+                tts.setVoice(voice);
+                tts.setSpeechRate(rate > 0 ? rate : 0.9f);
+                tts.setPitch(1.05f);
+                return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sen-tts") == TextToSpeech.SUCCESS;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            try { if (tts != null) tts.stop(); } catch (Exception ignored) {}
+        }
+    }
 
     private class SpeechBridge {
         private SpeechRecognizer recognizer;
