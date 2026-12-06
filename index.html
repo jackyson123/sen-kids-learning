@@ -3282,6 +3282,18 @@
         "邊個最大？":"Which is the biggest?","邊個最細？":"Which is the smallest?",
         "㩒圖卡，砌好句子先啦。":"Tap some cards to build a sentence first."
       };
+      /* 原生 app（Android WebView）有 AndroidTts 橋，用手機系統語音直接讀；
+         WebView 嘅 speechSynthesis 喺某啲電話搵唔到廣東話聲會靜音，
+         所以原生橋行先，唔得先用網頁版。 */
+      function nativeTtsAvailable(){ try{ return !!(window.AndroidTts && window.AndroidTts.isAvailable && window.AndroidTts.isAvailable()); }catch(e){ return false; } }
+      function stopSpeak(){
+        try{ if(window.AndroidTts && window.AndroidTts.stop) window.AndroidTts.stop(); }catch(e){}
+        try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+      }
+      /* 網頁版聲音表：WebView 初頭 getVoices() 可能係空，要等 voiceschanged 先有齊 */
+      var cachedVoices = [];
+      function refreshVoices(){ try{ cachedVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }catch(e){ cachedVoices = []; } }
+      if("speechSynthesis" in window){ refreshVoices(); try{ window.speechSynthesis.onvoiceschanged = refreshVoices; }catch(e){} }
       function speak(text, rate){
         try{
           /* 家長錄音優先：錄咗嘅字／圖卡／情緒，播家長把聲代替機械音 */
@@ -3289,28 +3301,41 @@
           if(vKey && typeof voiceClips !== "undefined" && voiceClips && voiceClips[vKey]){
             if(typeof playVoiceClip === "function" && playVoiceClip(vKey)) return;
           }
-          if(!("speechSynthesis" in window)) return;
-          window.speechSynthesis.cancel();
           var out = text;
           if(isEn() && SPEECH_EN[out]) out = SPEECH_EN[out];
           else if(isCmn()) out = toMandarin(out);
+          stopSpeak();
+          /* 原生 app：用 AndroidTts 橋（系統語音，識得揀廣東話／普通話聲） */
+          if(nativeTtsAvailable()){
+            try{
+              var langN = isEn() ? "en-US" : (isCmn() ? "cmn-Hans-CN" : "yue-Hant-HK");
+              if(window.AndroidTts.speak(out, langN, rate || 0.85)) return;
+            }catch(e){}
+          }
+          if(!("speechSynthesis" in window)) return;
           var u = new SpeechSynthesisUtterance(out);
           if(isEn()){ u.lang = "en-US"; u.rate = rate || 0.92; }
           else if(isCmn()){ u.lang = "zh-CN"; u.rate = rate || 0.85; }
           else { u.lang = "yue-Hant-HK"; u.rate = rate || 0.82; }
           u.pitch = 1.05;
-          var vs = window.speechSynthesis.getVoices();
+          var vs = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
           for(var i=0;i<vs.length;i++){
             var l = (vs[i].lang||"").toLowerCase().replace("_","-");
             if(isEn()){ if(l.indexOf("en")===0){ u.voice = vs[i]; break; } }
             else if(isCmn()){ if(l==="zh-cn" || l.indexOf("cmn")===0){ u.voice = vs[i]; break; } }
             else if(l.indexOf("yue")===0 || l==="zh-hk"){ u.voice = vs[i]; break; }
           }
+          /* 搵唔到廣東話聲：用任何中文聲頂住，總好過靜音 */
+          if(!u.voice && !isEn()){
+            for(var j=0;j<vs.length;j++){
+              var l2 = (vs[j].lang||"").toLowerCase().replace("_","-");
+              if(l2.indexOf("zh")===0 || l2.indexOf("cmn")===0){ u.voice = vs[j]; break; }
+            }
+          }
           if(typeof bedtimeOn !== "undefined" && bedtimeOn){ u.rate = Math.max(0.5, (u.rate || 0.85) * 0.85); try{ u.volume = 0.6; }catch(e2){} }
           window.speechSynthesis.speak(u);
         }catch(e){}
       }
-      if("speechSynthesis" in window){ try{ window.speechSynthesis.getVoices(); }catch(e){} }
       function shuffle(a){
         var arr = a.slice();
         for(var i=arr.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
@@ -3350,7 +3375,7 @@
         if(name==="badges" && typeof renderBadges === "function") renderBadges();
         if(name==="voice" && typeof renderVoiceList === "function") renderVoiceList();
         if(name==="time") renderToday();
-        if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        stopSpeak();
         window.scrollTo({top:0});
       }
       document.querySelectorAll("[data-goto]").forEach(function(b){
@@ -3487,7 +3512,7 @@
         cur = null;
         routinePick.hidden = false; routinePlay.hidden = true;
         routineHeadSub.textContent = L3("揀一個流程，跟住一步一步做。", "Choose a routine and follow it step by step.");
-        if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        stopSpeak();
         window.scrollTo({top:0});
       }
       function renderStep(){
@@ -3827,7 +3852,7 @@
         curStory = null;
         storyPick.hidden = false; storyPlay.hidden = true;
         storyHeadSub.textContent = L3("揀一個故事，一齊睇下遇到呢啲情況可以點做。", "Choose a story and see what we can do in these situations.");
-        if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        stopSpeak();
         window.scrollTo({top:0});
       }
       function renderStory(){
@@ -4371,7 +4396,7 @@
         curSC = null;
         scPick.hidden = false; scPlay.hidden = true;
         scHeadSub.textContent = L3("揀一樣嚟學，一步一步自己做。", "Choose a skill and learn to do it step by step.");
-        if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        stopSpeak();
         window.scrollTo({top:0});
       }
       function renderSC(){
@@ -4687,7 +4712,7 @@
         curSafety = null;
         safetyPick.hidden = false; safetyPlay.hidden = true;
         safetyHeadSub.textContent = L3("學識點樣保護自己，仲要識得搵人幫手。", "Learn how to protect yourself and how to find help.");
-        if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        stopSpeak();
         window.scrollTo({top:0});
       }
       function renderSafety(){
@@ -5201,7 +5226,7 @@
       function exitSleepStory(){
         curSleep = null;
         sleepPick.hidden = false; sleepPlay.hidden = true;
-        if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        stopSpeak();
         window.scrollTo({top:0});
       }
       function renderSleep(){
