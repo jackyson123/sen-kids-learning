@@ -30,9 +30,16 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
 }
 
 dependencies {
     // FileProvider（影相揀相用）：androidx.core。
     implementation 'androidx.core:core:1.13.1'
+    // AppCompatActivity + Theme.AppCompat（styles.xml）。
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    // WebViewAssetLoader（appassets.androidplatform.net 載本地 assets）。
+    implementation 'androidx.webkit:webkit:1.14.0'
 }
