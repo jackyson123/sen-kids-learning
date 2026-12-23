@@ -10,6 +10,10 @@ android {
         applicationId "com.jackyson.senkidslearning"
         minSdk 23
         targetSdk 35
+        // versionName 會跟住網頁版成長小夥伴 app 嘅版本（而家係 2.5.0）。
+        // versionCode 3：包裝由 TWA 改做原生 WebView（資料存喺 app 自己度，清 Chrome 唔會冇）。
+        // versionCode 4：加入開機保護，WebView 開唔到會顯示原因，唔會即閃退。
+        // versionCode 5：加入原生語音橋 AndroidTts（讀卡用系統語音，搵唔到廣東話聲用普通話聲頂住）。
         // versionCode 6：改名成長小夥伴 v2.5.0，18 個活動 + 10 個🌱新活動。
         versionCode 6
         versionName "2.5.0"
@@ -28,8 +32,20 @@ android {
     }
 }
 
+// 避免 androidx 依賴拉入唔同版本嘅 kotlin-stdlib 造成 duplicate class
+configurations.all {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+}
+
 dependencies {
+    // FileProvider（影相揀相用）：androidx.core。
     implementation 'androidx.core:core:1.13.1'
-    implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    constraints {
+        implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
 }
