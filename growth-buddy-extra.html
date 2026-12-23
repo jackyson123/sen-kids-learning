@@ -1,0 +1,793 @@
+<!--
+  成長小夥伴：10 樣新功能模組（JM）
+  整合方法：將呢個檔案全部內容貼入現有 index.html 嘅 </body> 之前就得。
+  模組自包含：自己嘅 CSS（.gbx- 前綴）、自己嘅 localStorage key
+  「growth-buddy-extra-v1」，唔會改現有 18 個活動、6 樣工具同小朋友檔案。
+  如想星星併入現有星星系統，整合嗰陣設定：
+    window.GrowthBuddyExtra = { onStar: function(activityId){ /* 加現有星星 */ } };
+  要喺呢段模組 script 之前設定，或者之後設定都得（每次派星嗰陣先讀）。
+-->
+<style>
+.gbx-launch{position:fixed;right:16px;bottom:16px;z-index:9998;min-height:64px;border:3px solid #14532d;
+border-radius:999px;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font-weight:1000;
+font-size:19px;padding:10px 20px;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;
+font-family:"PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.gbx-launch:active{transform:translateY(2px)}
+.gbx-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,40,25,.55);display:none;
+overflow:auto;padding:12px;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.gbx-overlay.open{display:block}
+.gbx-panel{width:min(920px,100%);margin:0 auto;background:#fffdf4;border:4px solid #14532d;border-radius:28px;
+padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);color:#23301f}
+.gbx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gbx-title{margin:0;font-size:clamp(26px,6vw,40px);color:#14532d}
+.gbx-stars{font-size:22px;font-weight:1000;background:#fef3c7;border:3px solid #f59e0b;border-radius:999px;padding:8px 16px}
+.gbx-close{min-width:56px;min-height:56px;border:3px solid #7f1d1d;border-radius:999px;background:#fff;
+font-size:24px;font-weight:1000;cursor:pointer}
+.gbx-sub{font-weight:800;color:#5b6b52;line-height:1.55}
+.gbx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.gbx-card{min-height:104px;border:3px solid #bbd7ae;border-radius:22px;background:#fff;cursor:pointer;
+padding:14px;text-align:left;display:flex;gap:12px;align-items:center}
+.gbx-card:active{transform:scale(.98)}
+.gbx-card .gbx-ico{font-size:46px;line-height:1}
+.gbx-card strong{display:block;font-size:23px;color:#14532d}
+.gbx-card small{display:block;font-weight:800;color:#68785f;margin-top:4px;line-height:1.4}
+.gbx-card .gbx-done{color:#b45309;font-weight:1000}
+.gbx-stage{margin-top:16px;border:3px dashed #a7c796;border-radius:24px;background:#f7fbee;padding:16px}
+.gbx-stage h3{margin:0 0 8px;font-size:clamp(23px,5vw,32px);color:#14532d}
+.gbx-prompt{font-size:clamp(20px,5vw,27px);font-weight:1000;line-height:1.5}
+.gbx-note{font-weight:800;color:#5b6b52;line-height:1.6}
+.gbx-choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.gbx-choice{min-height:86px;border:3px solid #7aa66a;border-radius:20px;background:#fff;cursor:pointer;
+font-size:clamp(20px,5vw,27px);font-weight:1000;padding:12px;color:#23301f}
+.gbx-choice:active{transform:scale(.98)}
+.gbx-choice.correct{background:#dcfce7;border-color:#15803d}
+.gbx-choice.wrong{background:#fff7ed;border-color:#f59e0b}
+.gbx-btn{min-height:60px;border:3px solid #14532d;border-radius:18px;background:#15803d;color:#fff;
+font-size:19px;font-weight:1000;padding:10px 20px;cursor:pointer}
+.gbx-btn.secondary{background:#fff;color:#14532d}
+.gbx-btn:disabled{opacity:.55;cursor:not-allowed}
+.gbx-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.gbx-feedback{min-height:38px;margin-top:14px;font-size:23px;font-weight:1000;color:#15803d;line-height:1.45}
+.gbx-coin{display:inline-flex;align-items:center;justify-content:center;width:118px;height:118px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff7cc,#f5c542 58%,#b8860b);border:5px solid #92600a;
+font-size:30px;font-weight:1000;color:#6b4300;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+.gbx-note-bill{display:inline-flex;align-items:center;justify-content:center;width:min(300px,86vw);height:140px;
+border-radius:16px;background:linear-gradient(135deg,#dbeafe,#93c5fd);border:5px solid #1d4ed8;
+font-size:42px;font-weight:1000;color:#172554}
+.gbx-visual{text-align:center;margin:16px 0;font-size:64px;line-height:1.25}
+.gbx-clock{width:190px;height:190px;border:8px solid #14532d;border-radius:50%;background:#fff;margin:10px auto;
+position:relative}
+.gbx-clock .gbx-hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;background:#23301f}
+.gbx-clock .gbx-hour{width:10px;height:52px;margin-left:-5px}
+.gbx-clock .gbx-minute{width:7px;height:78px;margin-left:-3.5px;background:#15803d}
+.gbx-clock .gbx-dot{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#dc2626}
+.gbx-clock .gbx-num{position:absolute;font-weight:1000;font-size:19px;transform:translate(-50%,-50%)}
+.gbx-meter{height:44px;border:3px solid #7aa66a;border-radius:999px;background:linear-gradient(90deg,#dbeafe 0 25%,#bbf7d0 25% 70%,#fecaca 70% 100%);
+position:relative;overflow:hidden;margin-top:12px}
+.gbx-meter-fill{position:absolute;inset:0 auto 0 0;width:0;background:rgba(21,128,61,.45);transition:width .12s}
+.gbx-queue{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:54px;margin:14px 0}
+.gbx-queue .gbx-person{padding:8px;border-radius:18px;background:#fff;border:3px solid #d6e6cc}
+.gbx-queue .gbx-person.next{border-color:#f59e0b;background:#fffbeb}
+.gbx-queue .gbx-person.done{opacity:.45}
+.gbx-rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.gbx-room{min-height:92px;border:3px solid #7aa66a;border-radius:18px;background:#fff;cursor:pointer;
+font-size:21px;font-weight:1000;padding:10px}
+.gbx-room.exit{border-color:#dc2626;background:#fef2f2}
+.gbx-input{width:100%;min-height:56px;border:3px solid #bbd7ae;border-radius:16px;padding:10px 14px;
+font-size:19px;font-weight:800;background:#fff;color:#23301f}
+.gbx-check{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid #d6e6cc;border-radius:18px;
+padding:13px;margin-top:10px;font-size:21px;font-weight:900;cursor:pointer}
+.gbx-check input{width:32px;height:32px;accent-color:#15803d;flex:0 0 auto}
+.gbx-fingers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.gbx-finger{width:76px;height:96px;border:3px solid #7aa66a;border-radius:38px 38px 20px 20px;background:#fff;
+font-size:38px;cursor:pointer}
+.gbx-finger.target{border-color:#f59e0b;background:#fffbeb;transform:translateY(-8px)}
+.gbx-timer{font-size:44px;font-weight:1000;text-align:center;color:#14532d}
+.gbx-progress{height:24px;border:3px solid #7aa66a;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.gbx-progress>div{height:100%;width:0;background:#22c55e;transition:width .3s}
+@media(max-width:620px){.gbx-grid,.gbx-choices{grid-template-columns:1fr}.gbx-rooms{grid-template-columns:1fr 1fr}
+.gbx-panel{padding:13px}.gbx-launch{right:10px;bottom:10px}}
+</style>
+<button type="button" class="gbx-launch" id="gbxLaunch">🌱 新活動</button>
+<div class="gbx-overlay" id="gbxOverlay" role="dialog" aria-modal="true" aria-label="成長小夥伴新活動">
+  <div class="gbx-panel">
+    <div class="gbx-head">
+      <h2 class="gbx-title">🌱 成長小夥伴</h2>
+      <div class="gbx-stars" id="gbxStars">⭐ 0</div>
+      <button type="button" class="gbx-close" id="gbxClose" aria-label="閂埋">✕</button>
+    </div>
+    <p class="gbx-sub">揀一樣慢慢玩。答啱有星星，答錯唔扣分，再試就得。</p>
+    <div class="gbx-grid" id="gbxGrid"></div>
+    <section class="gbx-stage" id="gbxStage" hidden></section>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+var SAVE_KEY='growth-buddy-extra-v1';
+var ACTIVITIES=[
+  {id:'money',icon:'🪙',name:'認錢遊戲',desc:'港幣硬幣、紙幣，買嘢找錢'},
+  {id:'clock',icon:'🚌',name:'睇鐘搭車',desc:'幾點出門、等幾耐'},
+  {id:'body',icon:'🛡️',name:'身體界線安全',desc:'同家長一齊睇'},
+  {id:'weather',icon:'👕',name:'天氣著衫',desc:'睇天氣揀啱衫'},
+  {id:'queue',icon:'🧍',name:'排隊輪流',desc:'排隊等，輪到先行'},
+  {id:'voice',icon:'🎤',name:'聲音大小',desc:'練啱啱好嘅聲量'},
+  {id:'home',icon:'🏠',name:'屋企地圖',desc:'搵嘢同安全出口'},
+  {id:'mood',icon:'🌈',name:'心情天氣報告',desc:'講出今日心情'},
+  {id:'finger',icon:'🖐️',name:'手指操',desc:'小肌肉練習'},
+  {id:'parent',icon:'💚',name:'親子 5 分鐘',desc:'家長每日小任務'}
+];
+function defaultSave(){
+  return {stars:0,done:{},homeRooms:['客廳','廚房','睡房','廁所','門口'],
+    homeExit:'門口',moodLog:[],parentDone:{},muted:false};
+}
+function loadSave(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(!raw) return defaultSave();
+    var parsed=JSON.parse(raw),base=defaultSave();
+    for(var k in base) if(parsed[k]===undefined) parsed[k]=base[k];
+    return parsed;
+  }catch(e){ return defaultSave(); }
+}
+var save=loadSave();
+function persist(){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){} }
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function shuffle(arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){
+  var j=Math.floor(Math.random()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function dateKey(d){d=d||new Date();return d.getFullYear()+'-'+
+  String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+/* 粵語朗讀：冇粵語聲就靜默，唔報錯 */
+var cantoneseVoice=null;
+function refreshVoice(){
+  cantoneseVoice=null;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    var voices=window.speechSynthesis.getVoices()||[];
+    for(var i=0;i<voices.length;i++){
+      var lang=(voices[i].lang||'').toLowerCase(),name=(voices[i].name||'').toLowerCase();
+      if(lang.indexOf('yue')===0||lang==='zh-hk'||lang.indexOf('zh-hk-')===0||
+         name.indexOf('cantonese')>=0||name.indexOf('粵語')>=0||name.indexOf('廣東話')>=0){
+        cantoneseVoice=voices[i];break;
+      }
+    }
+  }catch(e){cantoneseVoice=null;}
+}
+function speak(text){
+  try{
+    if(save.muted||!('speechSynthesis' in window)) return false;
+    if(!cantoneseVoice) refreshVoice();
+    if(!cantoneseVoice) return false;
+    var u=new SpeechSynthesisUtterance(text);
+    u.voice=cantoneseVoice;u.lang=cantoneseVoice.lang||'yue-Hant-HK';u.rate=.92;
+    try{window.speechSynthesis.cancel();}catch(e){}
+    window.speechSynthesis.speak(u);return true;
+  }catch(e){return false;}
+}
+if('speechSynthesis' in window){
+  refreshVoice();
+  try{window.speechSynthesis.onvoiceschanged=refreshVoice;}catch(e){}
+}
+var audioCtx=null;
+function chime(){
+  try{
+    if(save.muted) return;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    audioCtx=audioCtx||new AC();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    [660,880,1320].forEach(function(freq,i){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sine';o.frequency.value=freq;
+      var t=audioCtx.currentTime+i*.12;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.16,t+.03);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+      o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.3);
+    });
+  }catch(e){}
+}
+function award(activityId){
+  save.stars+=1;
+  save.done[activityId]=(save.done[activityId]||0)+1;
+  persist();renderStars();renderGrid();chime();
+  try{
+    if(window.GrowthBuddyExtra&&typeof window.GrowthBuddyExtra.onStar==='function'){
+      window.GrowthBuddyExtra.onStar(activityId);
+    }
+  }catch(e){}
+}
+function renderStars(){$('gbxStars').textContent='⭐ '+save.stars;}
+function renderGrid(){
+  $('gbxGrid').innerHTML=ACTIVITIES.map(function(a){
+    var done=save.done[a.id]||0;
+    return '<button type="button" class="gbx-card" data-activity="'+a.id+'">'+
+      '<span class="gbx-ico">'+a.icon+'</span><span><strong>'+a.name+'</strong>'+
+      '<small>'+a.desc+'</small>'+
+      (done?'<small class="gbx-done">⭐ 玩咗 '+done+' 次</small>':'')+
+      '</span></button>';
+  }).join('');
+  var cards=$('gbxGrid').querySelectorAll('[data-activity]');
+  for(var i=0;i<cards.length;i++){
+    (function(card){card.addEventListener('click',function(){
+      openActivity(card.getAttribute('data-activity'));
+    });})(cards[i]);
+  }
+}
+var cleanupFns=[];
+function onCleanup(fn){cleanupFns.push(fn);}
+function runCleanup(){
+  cleanupFns.forEach(function(fn){try{fn();}catch(e){}});
+  cleanupFns=[];
+}
+function stage(html){
+  runCleanup();
+  var el=$('gbxStage');
+  el.hidden=false;el.innerHTML=html;
+  try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+  return el;
+}
+function feedback(text,good){
+  var el=$('gbxFeedback');
+  if(el){el.textContent=text;el.style.color=good===false?'#b45309':'#15803d';}
+}
+function choiceHtml(choices){
+  return '<div class="gbx-choices">'+choices.map(function(c,i){
+    return '<button type="button" class="gbx-choice" data-choice="'+i+'">'+c.label+'</button>';
+  }).join('')+'</div>';
+}
+function bindChoices(choices,onCorrect,activityId,retryText){
+  var btns=$('gbxStage').querySelectorAll('[data-choice]');
+  for(var i=0;i<btns.length;i++){
+    (function(btn,index){
+      btn.addEventListener('click',function(){
+        if(choices[index].correct){
+          btn.classList.add('correct');
+          award(activityId);
+          feedback('⭐ 好叻呀，答啱喇！',true);
+          speak('好叻呀，答啱喇');
+          if(onCorrect) onCorrect();
+        }else{
+          btn.classList.add('wrong');
+          feedback(retryText||'唔緊要，慢慢再試下啦。',false);
+          speak('唔緊要，慢慢再試下啦');
+        }
+      });
+    })(btns[i],i);
+  }
+}
+function nextButton(label,fn){
+  return '<div class="gbx-row"><button type="button" class="gbx-btn" id="gbxNext">'+
+    (label||'下一題 ➡️')+'</button>'+
+    '<button type="button" class="gbx-btn secondary" id="gbxSpeak">🔊 聽一聽</button></div>'+
+    '<div class="gbx-feedback" id="gbxFeedback" aria-live="polite"></div>';
+}
+function bindNext(fn,speakText){
+  var next=$('gbxNext');if(next) next.addEventListener('click',fn);
+  var sp=$('gbxSpeak');if(sp) sp.addEventListener('click',function(){speak(speakText||'');});
+}
+
+/* 1 認錢遊戲 */
+var MONEY=[
+  {value:.1,label:'一毫',show:'10¢',coin:true},{value:.2,label:'兩毫',show:'20¢',coin:true},
+  {value:.5,label:'五毫',show:'50¢',coin:true},{value:1,label:'一蚊',show:'$1',coin:true},
+  {value:2,label:'兩蚊',show:'$2',coin:true},{value:5,label:'五蚊',show:'$5',coin:true},
+  {value:10,label:'十蚊',show:'$10',coin:true},
+  {value:10,label:'十蚊紙',show:'$10',coin:false},{value:20,label:'二十蚊',show:'$20',coin:false},
+  {value:50,label:'五十蚊',show:'$50',coin:false},{value:100,label:'一百蚊',show:'$100',coin:false},
+  {value:500,label:'五百蚊',show:'$500',coin:false},{value:1000,label:'一千蚊',show:'$1000',coin:false}
+];
+function moneyLabel(v){return v<1?Math.round(v*100)+' 仙':'$'+v;}
+function makeMoneyQuestion(){
+  if(Math.random()<.5){
+    var item=pick(MONEY);
+    var others=shuffle(MONEY.filter(function(m){return m.value!==item.value;}));
+    var choices=shuffle([{label:moneyLabel(item.value),correct:true}]
+      .concat(others.slice(0,3).map(function(m){return {label:moneyLabel(m.value),correct:false};})));
+    return {kind:'recognise',item:item,choices:choices,
+      prompt:'呢個係幾多錢？',speak:'呢個係幾多錢呀？'};
+  }
+  var price=pick([3,4,6,7,8,9,12,15,18,24,35,46,58,76,88]);
+  var pay=price<=10?10:(price<=20?20:(price<=50?50:100));
+  var change=pay-price;
+  var wrongs=shuffle([change+1,change+2,Math.max(0,change-1),change+5]
+    .filter(function(v,i,a){return v!==change&&a.indexOf(v)===i;})).slice(0,3);
+  var choices2=shuffle([{label:'$'+change,correct:true}]
+    .concat(wrongs.map(function(v){return {label:'$'+v,correct:false};})));
+  return {kind:'change',price:price,pay:pay,change:change,choices:choices2,
+    prompt:'買嘢 $'+price+'，畀 $'+pay+'，找返幾多？',
+    speak:'買嘢'+price+'蚊，畀'+pay+'蚊，找返幾多呀？'};
+}
+function openMoney(){
+  var q=makeMoneyQuestion();
+  var visual=q.kind==='recognise'
+    ? '<div class="gbx-visual">'+(q.item.coin
+        ? '<span class="gbx-coin">'+q.item.show+'</span>'
+        : '<span class="gbx-note-bill">'+q.item.show+'</span>')+'</div>'
+    : '<div class="gbx-visual">🧾 $'+q.price+'　➡️　💵 $'+q.pay+'</div>';
+  stage('<h3>🪙 認錢遊戲</h3><div class="gbx-prompt">'+q.prompt+'</div>'+visual+
+    choiceHtml(q.choices)+nextButton('下一題 ➡️'));
+  bindChoices(q.choices,null,'money');
+  bindNext(openMoney,q.speak);
+  speak(q.speak);
+}
+/* 2 睇鐘搭車 */
+function fmtTime(mins){
+  var h=Math.floor(mins/60)%24,m=mins%60;
+  return h+':'+String(m).padStart(2,'0');
+}
+function makeClockQuestion(){
+  var now=randInt(7,17)*60+pick([0,5,10,15,20,25,30,35,40,45,50]);
+  var wait=pick([5,10,15,20,30]);
+  var bus=now+wait;
+  var choices=shuffle([{label:wait+' 分鐘',correct:true},
+    {label:(wait+5)+' 分鐘',correct:false},
+    {label:Math.max(1,wait-5)+' 分鐘',correct:false},
+    {label:(wait+15)+' 分鐘',correct:false}]);
+  return {now:now,bus:bus,wait:wait,choices:choices,
+    prompt:'而家 '+fmtTime(now)+'，巴士 '+fmtTime(bus)+' 到，要等幾耐？',
+    speak:'而家'+fmtTime(now)+'，巴士'+fmtTime(bus)+'到，要等幾耐呀？'};
+}
+function clockHtml(mins){
+  var h=Math.floor(mins/60)%12,m=mins%60;
+  var nums='';
+  for(var n=1;n<=12;n++){
+    var ang=n*Math.PI/6;
+    nums+='<span class="gbx-num" style="left:'+(50+40*Math.sin(ang))+'%;top:'+(50-40*Math.cos(ang))+'%">'+n+'</span>';
+  }
+  return '<div class="gbx-clock">'+nums+
+    '<span class="gbx-hand gbx-hour" style="transform:rotate('+((h+m/60)*30)+'deg)"></span>'+
+    '<span class="gbx-hand gbx-minute" style="transform:rotate('+(m*6)+'deg)"></span>'+
+    '<span class="gbx-dot"></span></div>';
+}
+function openClock(){
+  var q=makeClockQuestion();
+  stage('<h3>🚌 睇鐘搭車</h3><div class="gbx-prompt">'+q.prompt+'</div>'+
+    clockHtml(q.now)+'<p class="gbx-note" style="text-align:center">🕐 而家 '+fmtTime(q.now)+
+    '　🚌 巴士 '+fmtTime(q.bus)+' 到</p>'+choiceHtml(q.choices)+nextButton('下一班車 ➡️'));
+  bindChoices(q.choices,null,'clock');
+  bindNext(openClock,q.speak);
+  speak(q.speak);
+}
+/* 3 身體界線安全（家長一齊睇） */
+var BODY_LESSONS=[
+  {icon:'🩲',title:'私人部位',text:'泳衣遮住嘅地方係私人部位，唔畀人摸。沖涼、去廁所嗰陣，門要閂好。',
+   q:'有人想摸你泳衣遮住嘅地方，點做？',
+   choices:[{label:'🙅 講「唔好」，走開話畀大人知',correct:true},
+     {label:'🤐 唔出聲，唔話畀人知',correct:false}]},
+  {icon:'🗣️',title:'唔舒服就要講',text:'擁抱、拖手、錫面，如果你唔鍾意、唔舒服，可以講「唔好，唔該」。你嘅身體，你話事。',
+   q:'唔想畀人擁抱，可以點講？',
+   choices:[{label:'🙅「唔好，唔該」',correct:true},
+     {label:'😣 忍住唔講',correct:false}]},
+  {icon:'👨‍👩‍👧',title:'話畀信任嘅大人知',text:'有咩唔舒服、驚嘅事，話畀爸爸媽媽、老師或者信任嘅大人知。講出嚟唔會畀人鬧。',
+   q:'有人叫你保守秘密，唔好話畀爸爸媽媽知，點做？',
+   choices:[{label:'👨‍👩‍👧 照樣話畀爸爸媽媽知',correct:true},
+     {label:'🤐 真係唔講',correct:false}]},
+  {icon:'🩺',title:'睇醫生',text:'醫生檢查身體嗰陣，爸爸媽媽會陪住你。有唔明或者唔舒服，可以即刻講出嚟。',
+   q:'睇醫生檢查嗰陣，邊個陪住你最好？',
+   choices:[{label:'👨‍👩‍👧 爸爸媽媽陪住',correct:true},
+     {label:'🚪 自己一個入房',correct:false}]}
+];
+var bodyIndex=0;
+function openBody(){
+  var lesson=BODY_LESSONS[bodyIndex%BODY_LESSONS.length];
+  var choices=shuffle(lesson.choices);
+  stage('<h3>🛡️ 身體界線安全</h3>'+
+    '<p class="gbx-note">👨‍👩‍👧 請家長陪小朋友一齊睇、慢慢傾。</p>'+
+    '<div class="gbx-visual">'+lesson.icon+'</div>'+
+    '<div class="gbx-prompt">'+lesson.title+'</div>'+
+    '<p class="gbx-note" style="font-size:20px">'+lesson.text+'</p>'+
+    '<div class="gbx-prompt">'+lesson.q+'</div>'+
+    choiceHtml(choices)+nextButton('下一課 ➡️'));
+  bindChoices(choices,null,'body');
+  bindNext(function(){bodyIndex++;openBody();},lesson.text+' '+lesson.q);
+  speak(lesson.text);
+}
+/* 4 天氣著衫 */
+var WEATHER=[
+  {icon:'☀️',name:'大太陽，好熱',good:'👕 短袖衫',bad:['🧥 厚褸','🧣 頸巾','🧤 手套']},
+  {icon:'🌧️',name:'落大雨',good:'☂️ 雨傘同雨褸',bad:['🕶️ 太陽眼鏡','🩳 沙灘褲','👒 草帽']},
+  {icon:'🥶',name:'好凍，有寒風',good:'🧥 厚褸',bad:['👕 背心','🩳 短褲','🩴 拖鞋']},
+  {icon:'🌬️',name:'好大風',good:'🧢 帽戴穩，著風褸',bad:['☂️ 開遮擋風','👗 飄飄裙','🎈 拎氣球']},
+  {icon:'🌦️',name:'有少少雨，涼涼地',good:'🧥 薄褸加雨傘',bad:['👙 泳衣','🧣 厚頸巾','🕶️ 太陽眼鏡']}
+];
+function openWeather(){
+  var w=pick(WEATHER);
+  var choices=shuffle([{label:w.good,correct:true}]
+    .concat(w.bad.map(function(b){return {label:b,correct:false};})));
+  stage('<h3>👕 天氣著衫</h3><div class="gbx-visual">'+w.icon+'</div>'+
+    '<div class="gbx-prompt">今日'+w.name+'，著咩好？</div>'+
+    choiceHtml(choices)+nextButton('下一日 ➡️'));
+  bindChoices(choices,null,'weather');
+  bindNext(openWeather,'今日'+w.name+'，著咩好呀？');
+  speak('今日'+w.name+'，著咩好呀？');
+}
+/* 5 排隊輪流 */
+function openQueue(){
+  var people=['🧒','👧','👦','🧑'];
+  var total=people.length;
+  var served=0;
+  function render(){
+    var queue=people.map(function(p,i){
+      var cls=i<served?'done':(i===served?'next':'');
+      var label=i===total-1?'你':('第 '+(i+1)+' 位');
+      return '<span class="gbx-person '+cls+'">'+p+'<div style="font-size:15px;font-weight:1000">'+label+'</div></span>';
+    }).join('');
+    var prompt=served<total-1
+      ? '排隊買雪糕🍦。而家輪到第 '+(served+1)+' 位，你排最後，㩒「等一等」。'
+      : '輪到你喇！㩒雪糕啦🍦';
+    stage('<h3>🧍 排隊輪流</h3><div class="gbx-prompt">'+prompt+'</div>'+
+      '<div class="gbx-queue">'+queue+'</div>'+
+      '<div class="gbx-choices">'+
+      '<button type="button" class="gbx-choice" id="gbxWait">⏳ 等一等</button>'+
+      '<button type="button" class="gbx-choice" id="gbxIce">🍦 攞雪糕</button></div>'+
+      nextButton('再排一次 ➡️'));
+    $('gbxWait').addEventListener('click',function(){
+      if(served<total-1){
+        served++;render();
+        feedback('👍 好有耐性，排隊等係啱嘅！',true);
+        speak('好有耐性，排隊等');
+      }else{
+        feedback('輪到你喇，㩒雪糕啦！',false);
+      }
+    });
+    $('gbxIce').addEventListener('click',function(){
+      if(served>=total-1){
+        award('queue');
+        feedback('⭐ 輪到你喇，雪糕到手！排隊輪流做得好好。',true);
+        speak('輪到你喇，雪糕到手');
+      }else{
+        feedback('未輪到你呀，排隊等一等先啦。唔扣分。',false);
+        speak('未輪到你呀，等一等先啦');
+      }
+    });
+    bindNext(openQueue,'排隊買雪糕，輪到先攞');
+  }
+  render();
+  speak('排隊買雪糕，輪到先攞');
+}
+
+/* 6 聲音大小控制：咪音量表，唔錄音、唔上載；冇咪用掣模擬 */
+function voiceZone(level){
+  if(level<25) return '細聲';
+  if(level<=70) return '啱啱好';
+  return '太大聲';
+}
+function openVoice(){
+  stage('<h3>🎤 聲音大小</h3>'+
+    '<div class="gbx-prompt">講嘢聲量去到綠色「啱啱好」區，停留 3 秒就有星星。</div>'+
+    '<p class="gbx-note">🔒 咪只用嚟量聲量，唔錄音、唔上載。冇咪或者唔准用咪，可以用下面掣模擬。</p>'+
+    '<div class="gbx-meter"><div class="gbx-meter-fill" id="gbxVoiceFill"></div></div>'+
+    '<div class="gbx-prompt" id="gbxVoiceLabel" style="text-align:center">🤫 未開始</div>'+
+    '<div class="gbx-progress"><div id="gbxVoiceProgress"></div></div>'+
+    '<div class="gbx-row">'+
+    '<button type="button" class="gbx-btn" id="gbxMicBtn">🎤 開咪量聲</button>'+
+    '<button type="button" class="gbx-btn secondary" id="gbxVoiceDown">🔉 細聲啲</button>'+
+    '<button type="button" class="gbx-btn secondary" id="gbxVoiceUp">🔊 大聲啲</button></div>'+
+    nextButton('再玩一次 ➡️'));
+  var level=0,goodMs=0,awarded=false,lastTick=Date.now();
+  var stream=null,audioCtx2=null,raf=0;
+  function setLevel(v){
+    level=Math.max(0,Math.min(100,v));
+    var fill=$('gbxVoiceFill'),label=$('gbxVoiceLabel');
+    if(fill) fill.style.width=level+'%';
+    if(label) label.textContent=(level<25?'🤫 細聲':(level<=70?'😊 啱啱好':'📢 太大聲'))+
+      '（'+Math.round(level)+'）';
+  }
+  var timer=setInterval(function(){
+    var now=Date.now(),dt=now-lastTick;lastTick=now;
+    if(voiceZone(level)==='啱啱好'){
+      goodMs+=dt;
+      var bar=$('gbxVoiceProgress');
+      if(bar) bar.style.width=Math.min(100,goodMs/30)+'%';
+      if(goodMs>=3000&&!awarded){
+        awarded=true;award('voice');
+        feedback('⭐ 聲量啱啱好，控制得好好！',true);
+        speak('聲量啱啱好');
+      }
+    }else{
+      goodMs=Math.max(0,goodMs-dt);
+      var bar2=$('gbxVoiceProgress');
+      if(bar2) bar2.style.width=Math.min(100,goodMs/30)+'%';
+    }
+  },120);
+  onCleanup(function(){
+    clearInterval(timer);
+    if(raf) cancelAnimationFrame(raf);
+    if(stream) stream.getTracks().forEach(function(t){t.stop();});
+    if(audioCtx2&&audioCtx2.close) audioCtx2.close();
+  });
+  $('gbxVoiceUp').addEventListener('click',function(){setLevel(level+14);});
+  $('gbxVoiceDown').addEventListener('click',function(){setLevel(level-14);});
+  $('gbxMicBtn').addEventListener('click',function(){
+    var btn=$('gbxMicBtn');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      feedback('呢部機冇咪或者唔支援，用下面掣模擬啦。',false);
+      return;
+    }
+    btn.disabled=true;btn.textContent='🎤 等緊開咪…';
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      audioCtx2=new AC();
+      var source=audioCtx2.createMediaStreamSource(s);
+      var analyser=audioCtx2.createAnalyser();
+      analyser.fftSize=512;
+      source.connect(analyser);
+      var data=new Uint8Array(analyser.frequencyBinCount);
+      btn.textContent='🎤 量緊聲…講嘢啦';
+      (function loop(){
+        analyser.getByteTimeDomainData(data);
+        var sum=0;
+        for(var i=0;i<data.length;i++){var d=(data[i]-128)/128;sum+=d*d;}
+        var rms=Math.sqrt(sum/data.length);
+        setLevel(Math.min(100,rms*260));
+        raf=requestAnimationFrame(loop);
+      })();
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='🎤 開咪量聲';
+      feedback('開唔到咪，唔緊要，用下面掣模擬啦。',false);
+    });
+  });
+  bindNext(openVoice,'講嘢聲量去到綠色啱啱好區');
+  speak('試下用啱啱好嘅聲量講嘢');
+}
+/* 7 屋企地圖 */
+var HOME_ITEMS=[
+  {item:'牙刷🪥',room:'廁所'},{item:'枕頭🛏️',room:'睡房'},
+  {item:'雪櫃🧊',room:'廚房'},{item:'梳化🛋️',room:'客廳'},
+  {item:'鞋👟',room:'門口'}
+];
+function openHome(){
+  var rooms=save.homeRooms&&save.homeRooms.length?save.homeRooms:defaultSave().homeRooms;
+  var target=pick(HOME_ITEMS.filter(function(x){return rooms.indexOf(x.room)>=0;}))||HOME_ITEMS[0];
+  var mode=Math.random()<.6?'find':'exit';
+  var prompt=mode==='find'
+    ? '邊度搵到'+target.item+'？㩒啱嘅房間。'
+    : '有緊急事，要去安全出口🚪。出口喺邊？（家長定嘅出口：'+save.homeExit+'）';
+  stage('<h3>🏠 屋企地圖</h3><div class="gbx-prompt">'+prompt+'</div>'+
+    '<div class="gbx-rooms" id="gbxRooms">'+rooms.map(function(r){
+      return '<button type="button" class="gbx-room'+(r===save.homeExit?' exit':'')+
+        '" data-room="'+esc(r)+'">'+(r===save.homeExit?'🚪 ':'')+esc(r)+'</button>';
+    }).join('')+'</div>'+
+    '<h3 style="margin-top:18px">👨‍👩‍👧 家長設定</h3>'+
+    '<p class="gbx-note">入屋企房間名，用逗號分開；再揀安全出口。會存喺呢部機。</p>'+
+    '<input class="gbx-input" id="gbxRoomsInput" value="'+esc(rooms.join(','))+'" aria-label="房間名">'+
+    '<div class="gbx-row"><select class="gbx-input" id="gbxExitSelect" style="flex:1" aria-label="安全出口">'+
+    rooms.map(function(r){return '<option'+(r===save.homeExit?' selected':'')+'>'+esc(r)+'</option>';}).join('')+
+    '</select><button type="button" class="gbx-btn secondary" id="gbxSaveHome">💾 保存地圖</button></div>'+
+    nextButton('下一題 ➡️'));
+  var roomBtns=$('gbxRooms').querySelectorAll('[data-room]');
+  for(var i=0;i<roomBtns.length;i++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var room=btn.getAttribute('data-room');
+        var correct=mode==='find'?room===target.room:room===save.homeExit;
+        if(correct){
+          award('home');
+          feedback(mode==='find'?'⭐ 搵到喇，喺'+room+'！':'⭐ 啱喇，出口喺'+room+'，記住呢條路。',true);
+          speak('好叻，搵到喇');
+        }else{
+          feedback('唔係呢度呀，慢慢再搵下。唔扣分。',false);
+          speak('慢慢再搵下');
+        }
+      });
+    })(roomBtns[i]);
+  }
+  $('gbxSaveHome').addEventListener('click',function(){
+    var list=$('gbxRoomsInput').value.split(/[,，、]/)
+      .map(function(x){return x.trim();}).filter(Boolean);
+    if(list.length){
+      save.homeRooms=list.slice(0,12);
+      var exit=$('gbxExitSelect').value;
+      save.homeExit=list.indexOf(exit)>=0?exit:list[0];
+      persist();feedback('💾 屋企地圖保存咗。',true);
+      setTimeout(openHome,600);
+    }
+  });
+  bindNext(openHome,prompt);
+  speak(prompt);
+}
+/* 8 心情天氣報告 */
+var MOODS=[
+  {icon:'☀️',name:'開心',weather:'晴天'},{icon:'⛅',name:'平靜',weather:'多雲'},
+  {icon:'🌧️',name:'唔開心',weather:'落雨'},{icon:'⛈️',name:'好嬲',weather:'雷暴'},
+  {icon:'🌫️',name:'好攰',weather:'有霧'},{icon:'🌈',name:'期待',weather:'彩虹'}
+];
+function openMood(){
+  var chosen=null;
+  stage('<h3>🌈 心情天氣報告</h3>'+
+    '<div class="gbx-prompt">今日你嘅心情天氣係點？</div>'+
+    '<div class="gbx-choices" id="gbxMoodChoices">'+MOODS.map(function(m,i){
+      return '<button type="button" class="gbx-choice" data-mood="'+i+'">'+m.icon+' '+m.name+'</button>';
+    }).join('')+'</div>'+
+    '<div class="gbx-prompt" style="margin-top:16px">而家需要咩？</div>'+
+    '<div class="gbx-choices" id="gbxNeedChoices">'+
+    ['🤗 擁抱','🤫 靜一靜','💧 飲水','🎧 聽歌','🏃 郁下身體','🗣️ 同大人講'].map(function(n){
+      return '<button type="button" class="gbx-choice" data-need="'+n+'">'+n+'</button>';
+    }).join('')+'</div>'+
+    '<p class="gbx-note" id="gbxMoodLog"></p>'+
+    nextButton('再報告一次 ➡️'));
+  function renderLog(){
+    var recent=save.moodLog.slice(-5).reverse();
+    $('gbxMoodLog').textContent=recent.length
+      ? '最近報告：'+recent.map(function(x){return x.date+' '+x.icon+x.name;}).join('｜')
+      : '未有報告，今日第一份啦。';
+  }
+  renderLog();
+  var moodBtns=$('gbxMoodChoices').querySelectorAll('[data-mood]');
+  for(var i=0;i<moodBtns.length;i++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        chosen=MOODS[Number(btn.getAttribute('data-mood'))];
+        speak('今日心情'+chosen.name+'，好似'+chosen.weather);
+        feedback('揀咗'+chosen.icon+chosen.name+'，再揀而家需要咩啦。',true);
+      });
+    })(moodBtns[i]);
+  }
+  var needBtns=$('gbxNeedChoices').querySelectorAll('[data-need]');
+  for(var j=0;j<needBtns.length;j++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        if(!chosen){feedback('先揀今日心情天氣啦。',false);return;}
+        var need=btn.getAttribute('data-need');
+        save.moodLog.push({date:dateKey(),icon:chosen.icon,name:chosen.name,need:need});
+        if(save.moodLog.length>90) save.moodLog=save.moodLog.slice(-90);
+        award('mood');persist();renderLog();
+        feedback('⭐ 心情天氣報告完成：'+chosen.icon+chosen.name+'，需要'+need+'。話畀大人知啦。',true);
+        speak('今日心情'+chosen.name+'，我需要'+need.replace(/^\S+\s/,''));
+      });
+    })(needBtns[j]);
+  }
+  bindNext(openMood,'今日你嘅心情天氣係點呀？');
+  speak('今日你嘅心情天氣係點呀？');
+}
+/* 9 手指操小肌肉 */
+function openFinger(){
+  var fingers=['👍','☝️','🖕','💍','🤏'];
+  var names=['大拇指','食指','中指','無名指','尾指'];
+  var sequence=[];
+  for(var i=0;i<6;i++) sequence.push(randInt(0,4));
+  var step=0;
+  function render(){
+    stage('<h3>🖐️ 手指操</h3>'+
+      '<div class="gbx-prompt">跟住㩒手指：第 '+(step+1)+' / '+sequence.length+
+      '，㩒「'+names[sequence[step]]+'」'+fingers[sequence[step]]+'</div>'+
+      '<p class="gbx-note">㩒嗰陣真係郁埋自己隻手指，慢慢嚟。</p>'+
+      '<div class="gbx-fingers">'+fingers.map(function(f,idx){
+        return '<button type="button" class="gbx-finger'+(idx===sequence[step]?' target':'')+
+          '" data-finger="'+idx+'" aria-label="'+names[idx]+'">'+f+'</button>';
+      }).join('')+'</div>'+
+      '<div class="gbx-progress"><div style="width:'+(step/sequence.length*100)+'%"></div></div>'+
+      nextButton('重新開始 ➡️'));
+    var btns=$('gbxStage').querySelectorAll('[data-finger]');
+    for(var k=0;k<btns.length;k++){
+      (function(btn){
+        btn.addEventListener('click',function(){
+          if(Number(btn.getAttribute('data-finger'))===sequence[step]){
+            step++;
+            if(step>=sequence.length){
+              award('finger');
+              feedback('⭐ 手指操完成，手指好靈活！',true);
+              speak('手指操完成');
+              setTimeout(openFinger,900);
+            }else{
+              render();
+              feedback('👍 啱呀，繼續。',true);
+            }
+          }else{
+            feedback('唔係呢隻呀，睇下邊隻手指發光。唔扣分。',false);
+          }
+        });
+      })(btns[k]);
+    }
+    bindNext(openFinger,'跟住㩒手指');
+  }
+  render();
+  speak('跟住㩒手指，慢慢嚟');
+}
+/* 10 家長 5 分鐘每日親子任務 */
+var PARENT_TASKS=[
+  {icon:'📖',title:'一齊睇圖書',steps:['揀一本圖書','小朋友揀一頁','一齊講下圖入面有咩','讚一句具體嘅說話']},
+  {icon:'🎵',title:'唱一首歌',steps:['揀一首識嘅歌','一齊拍手唱','唱到一半停一停，等小朋友接','唱完擊掌']},
+  {icon:'🧸',title:'玩具講故事',steps:['揀一件玩具','幫玩具改個名','一齊作三句故事','小朋友講最後一句']},
+  {icon:'👀',title:'搵顏色遊戲',steps:['講一種顏色','一齊喺屋企搵','搵到就指住講出嚟','搵齊三樣就完成']},
+  {icon:'🤲',title:'手掌按摩',steps:['坐埋一齊','輕輕捏下手指','數一數有幾隻手指','輪到小朋友幫你捏']},
+  {icon:'🍎',title:'一齊預備小食',steps:['洗手','揀一樣小食','小朋友幫手拎碟','一齊食，講下味道']},
+  {icon:'🌤️',title:'望下窗外天氣',steps:['去窗邊','講下今日天氣','搵一樣識嘅嘢','畫或者講低聽日想做咩']}
+];
+function parentTaskForDate(d){
+  d=d||new Date();
+  var start=new Date(d.getFullYear(),0,0);
+  var day=Math.floor((d-start)/86400000);
+  return PARENT_TASKS[day%PARENT_TASKS.length];
+}
+function openParent(){
+  var task=parentTaskForDate();
+  var today=dateKey();
+  var doneToday=!!save.parentDone[today];
+  stage('<h3>💚 家長 5 分鐘親子任務</h3>'+
+    '<div class="gbx-visual">'+task.icon+'</div>'+
+    '<div class="gbx-prompt">今日任務：'+task.title+'</div>'+
+    '<p class="gbx-note">唔使完美，陪住就得。做完逐格勾，5 分鐘計時可開可唔開。</p>'+
+    '<div id="gbxParentSteps">'+task.steps.map(function(s,i){
+      return '<label class="gbx-check"><input type="checkbox" data-step="'+i+'"'+
+        (doneToday?' checked':'')+'>'+esc(s)+'</label>';
+    }).join('')+'</div>'+
+    '<div class="gbx-timer" id="gbxParentTimer">5:00</div>'+
+    '<div class="gbx-row">'+
+    '<button type="button" class="gbx-btn secondary" id="gbxTimerBtn">⏱️ 開始 5 分鐘</button>'+
+    '<button type="button" class="gbx-btn" id="gbxParentDone"'+(doneToday?' disabled':'')+'>'+
+    (doneToday?'✅ 今日做咗喇':'完成任務 ⭐')+'</button></div>'+
+    nextButton('聽一聽任務'));
+  var remain=300,timer=null;
+  function showTimer(){
+    var el=$('gbxParentTimer');
+    if(el) el.textContent=Math.floor(remain/60)+':'+String(remain%60).padStart(2,'0');
+  }
+  $('gbxTimerBtn').addEventListener('click',function(){
+    if(timer){
+      clearInterval(timer);timer=null;
+      $('gbxTimerBtn').textContent='⏱️ 繼續計時';return;
+    }
+    $('gbxTimerBtn').textContent='⏸️ 停一停';
+    timer=setInterval(function(){
+      remain=Math.max(0,remain-1);showTimer();
+      if(remain===0){
+        clearInterval(timer);timer=null;
+        feedback('⏰ 5 分鐘到喇，做得好好！',true);
+        speak('五分鐘到喇');
+      }
+    },1000);
+  });
+  onCleanup(function(){if(timer) clearInterval(timer);});
+  $('gbxParentDone').addEventListener('click',function(){
+    var boxes=$('gbxParentSteps').querySelectorAll('[data-step]');
+    var all=true;
+    for(var i=0;i<boxes.length;i++) if(!boxes[i].checked) all=false;
+    if(!all){feedback('勾齊每一步先完成啦，慢慢嚟。',false);return;}
+    save.parentDone[today]=true;
+    award('parent');persist();
+    $('gbxParentDone').disabled=true;
+    $('gbxParentDone').textContent='✅ 今日做咗喇';
+    feedback('⭐ 親子任務完成，呢 5 分鐘好珍貴。',true);
+    speak('親子任務完成');
+  });
+  bindNext(openParent,'今日親子任務，'+task.title);
+  speak('今日親子任務，'+task.title);
+}
+
+function openActivity(id){
+  var map={money:openMoney,clock:openClock,body:openBody,weather:openWeather,
+    queue:openQueue,voice:openVoice,home:openHome,mood:openMood,
+    finger:openFinger,parent:openParent};
+  if(map[id]) map[id]();
+}
+$('gbxLaunch').addEventListener('click',function(){
+  $('gbxOverlay').classList.add('open');
+  renderStars();renderGrid();
+});
+$('gbxClose').addEventListener('click',function(){
+  runCleanup();
+  $('gbxOverlay').classList.remove('open');
+  try{if('speechSynthesis' in window) window.speechSynthesis.cancel();}catch(e){}
+});
+renderStars();renderGrid();
+window.GrowthBuddyExtra=window.GrowthBuddyExtra||{};
+window.GrowthBuddyExtra.open=function(){
+  $('gbxOverlay').classList.add('open');renderStars();renderGrid();
+};
+window.GrowthBuddyExtra.activities=ACTIVITIES.map(function(a){return a.id;});
+window.__growthBuddyTest={
+  makeMoneyQuestion:makeMoneyQuestion,makeClockQuestion:makeClockQuestion,
+  voiceZone:voiceZone,parentTaskForDate:parentTaskForDate,
+  activities:ACTIVITIES,saveKey:SAVE_KEY,
+  getSave:function(){return save;},award:award,openActivity:openActivity
+};
+})();
+</script>
