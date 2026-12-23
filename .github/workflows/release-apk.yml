@@ -1,0 +1,29 @@
+name: Release APK v2.5.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK artifact from build run
+        uses: actions/download-artifact@v4
+        with:
+          name: sen-kids-learning-apk
+          path: artifact
+          run-id: 51289214895
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -lh artifact/
+          cat > notes.md <<'EOF'
+          改名成長小夥伴兒童發展學習樂園；新增10樣活動（認錢、睇鐘搭車、身體界線安全、天氣著衫、排隊輪流、聲音大小、屋企地圖、心情天氣報告、手指操、家長5分鐘親子任務）；APK live-loading網頁版，裝新版覆蓋舊版保留星星進度。
+          EOF
+          gh release create v2.5.0 artifact/sen-kids-learning-v2.5.0.apk --repo jackyson123/sen-kids-learning --title "成長小夥伴 v2.5.0（2026-12-23）" --notes-file notes.md
