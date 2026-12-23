@@ -19,3 +19,9 @@
 
 1. 去 [Actions](https://github.com/jackyson123/sen-kids-learning/actions) 下載最新嘅 APK（artifact 叫 `sen-kids-learning-apk`，入面個檔叫 `sen-kids-learning-v2.5.0.apk`）
 2. 喺 Android 手機安裝 APK 就可以用
+
+正式版會上架 Google Play 免費下載。
+
+## 技術說明
+
+呢個 app 用原生 WebView 載入網頁版（https://sen-kids-learning.vercel.app/），所以網頁版更新咗，app 入面即刻有新內容，唔使重新安裝。WebView 嘅 localStorage／IndexedDB 存喺 app 自己嘅沙盒，清 Chrome 緩存唔會影響。APK 由 GitHub Actions 自動 build（見 `.github/workflows/build-android.yml`），推 `android/` 嘅改動或者手動 Run workflow 都會出新 APK。
