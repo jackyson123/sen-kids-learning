@@ -1,8 +1,8 @@
-# SEN 兒童學習
+# 成長小夥伴｜兒童發展學習樂園
 
-免費、開源嘅 SEN 兒童學習網頁應用程式，畀家長、老師同治療師免費使用。
+免費、開源嘅兒童發展學習樂園，適合所有兒童及發展需要支援嘅小朋友，畀家長、老師同治療師免費使用。
 
-Free and open-source learning web app for children with special educational needs (SEN), for parents, teachers and therapists.
+Free and open-source child-development learning web app for all children, including children who need extra developmental support (SEN), for parents, teachers and therapists.
 
 ## 即刻用 / Try it now
 
@@ -12,6 +12,7 @@ Free and open-source learning web app for children with special educational need
 
 ## 版本 / Versions
 
+- **v2.4.1**（2026-12-23）— 改名做「成長小夥伴」，定位兒童發展學習樂園，適合所有兒童及發展需要支援嘅小朋友。
 - **v2.4.0**（2026-12-05）— 新增 6 樣工具：溝通板（撳字砌句子，即撳即讀）、情緒溫度計（1 至 5 級加冷靜方法）、視覺行事曆（排全日流程）、打印閃卡（印實體卡）、家校溝通手冊（每日一頁）、睡眠飲食記錄（7 日睡眠圖表）；首頁標題改做「SEN 兒童學習｜免費粵語親子學習練習」
 - **v2.3.0**（2026-11-24）— 新增 3 個教材包：數字篇、水果蔬菜篇、交通工具篇；闖關地圖（玩完一關開下一關）；語音答題（講出答案）；成長曲線圖（睇進度趨勢）；情緒日記加相；家長自寫社交故事
 - **v2.2.0**（2026-11-23）— 新增 3 個教材包：職業篇、天氣篇、節日篇；拍照加圖卡（影屋企實物即變圖卡）；多小朋友檔案（每人獨立星星、進度、徽章）；挑戰模式（計時問答）；睡前模式（畫面變暗、聲音變柔）；進度報告出 PDF
