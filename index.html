@@ -9429,5 +9429,40 @@
         renderHlList();
       }
     </script>
-  <style>body{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(32px,env(safe-area-inset-bottom))}</style><button id="gbx-open" style="position:fixed;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:9998;font-size:20px;padding:14px 20px;border-radius:999px;border:0;background:#2e7d32;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)">🌱 新活動</button><div id="gbx-panel" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff"><button id="gbx-close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2;font-size:18px;padding:10px 16px;border-radius:999px;border:0;background:#eee">✕ 關閉</button><iframe src="growth-buddy-extra.html?auto=1" title="新活動" style="width:100%;height:100%;border:0"></iframe></div><script>document.getElementById('gbx-open').onclick=function(){document.getElementById('gbx-panel').style.display='block'};document.getElementById('gbx-close').onclick=function(){document.getElementById('gbx-panel').style.display='none'};</script></body>
+<script>
+/* App 內更新通知：只喺 Android app（有 AndroidApp 橋）先行，普通瀏覽器唔會彈。 */
+(function(){
+try{
+if(!window.AndroidApp||!AndroidApp.getVersionName)return;
+var cur=String(AndroidApp.getVersionName()||'');
+if(!cur)return;
+function parts(v){return String(v).replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});}
+function newer(a,b){var x=parts(a),y=parts(b);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
+fetch('https://api.github.com/repos/jackyson123/sen-kids-learning/releases/latest').then(function(r){if(!r.ok)throw new Error('api');return r.json();}).then(function(rel){
+var tag=rel&&rel.tag_name?String(rel.tag_name):'';
+if(!tag||!newer(tag,cur))return;
+try{if(localStorage.getItem('gb-skip-version')===tag)return;}catch(e){}
+var url=rel.html_url||'';
+var assets=rel.assets||[];
+for(var i=0;i<assets.length;i++){var n=assets[i].name||'';if(n.slice(-4).toLowerCase()==='.apk'&&assets[i].browser_download_url){url=assets[i].browser_download_url;break;}}
+var notes=String(rel.body||'').slice(0,500);
+var wrap=document.createElement('div');
+wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');
+wrap.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));box-sizing:border-box;';
+var box=document.createElement('div');
+box.style.cssText='background:#fff;color:#222;border-radius:20px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-sizing:border-box;font-family:system-ui,sans-serif;';
+var h=document.createElement('div');h.textContent='有新版本 '+tag;h.style.cssText='font-size:28px;font-weight:700;margin-bottom:12px;';
+var p=document.createElement('div');p.textContent=notes;p.style.cssText='font-size:18px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-bottom:20px;';
+var dl=document.createElement('button');dl.type='button';dl.textContent='下載更新';dl.style.cssText='display:block;width:100%;font-size:22px;font-weight:700;padding:16px;border:0;border-radius:14px;background:#2e7d32;color:#fff;margin-bottom:12px;';
+var skip=document.createElement('button');skip.type='button';skip.textContent='唔更新住';skip.style.cssText='display:block;width:100%;font-size:20px;padding:14px;border:2px solid #888;border-radius:14px;background:#fff;color:#333;';
+dl.onclick=function(){try{AndroidApp.openUrl(url);}catch(e){}};
+skip.onclick=function(){try{localStorage.setItem('gb-skip-version',tag);}catch(e){}if(wrap.parentNode)wrap.parentNode.removeChild(wrap);};
+box.appendChild(h);box.appendChild(p);box.appendChild(dl);box.appendChild(skip);wrap.appendChild(box);
+(document.body||document.documentElement).appendChild(wrap);
+}).catch(function(){});
+}catch(e){}
+})();
+</script>
+</body>
+<style>body{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(32px,env(safe-area-inset-bottom))}</style><button id="gbx-open" style="position:fixed;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:9998;font-size:20px;padding:14px 20px;border-radius:999px;border:0;background:#2e7d32;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)">🌱 新活動</button><div id="gbx-panel" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff"><button id="gbx-close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2;font-size:18px;padding:10px 16px;border-radius:999px;border:0;background:#eee">✕ 關閉</button><iframe src="growth-buddy-extra.html?auto=1" title="新活動" style="width:100%;height:100%;border:0"></iframe></div><script>document.getElementById('gbx-open').onclick=function(){document.getElementById('gbx-panel').style.display='block'};document.getElementById('gbx-close').onclick=function(){document.getElementById('gbx-panel').style.display='none'};</script></body>
 </html>
