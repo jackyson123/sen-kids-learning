@@ -1,0 +1,33 @@
+name: Release v2.5.4
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK and create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 51835856715 -n sen-kids-learning-v2.5.4 -D artifact
+          find artifact -type f -exec ls -lh {} \;
+          cp artifact/*.apk sen-kids-learning-v2.5.4.apk
+          ls -lh sen-kids-learning-v2.5.4.apk
+          cat > notes.md <<'EOF'
+          ## v2.5.4 識字活動轉用真實相片
+
+          - 識字活動共 94 個詞彙項目（84 個不重複生字），84 個生字全部改用 Wikimedia Commons 自由授權（CC0／CC BY／CC BY-SA）真實相片，取代原有圖示；保留圖示嘅抽象詞：無。
+          - 相片存於 `images/vocab/`（WebP、闊度上限 600px、每張目標 <80KB），離線可用；相片鳴謝（攝影者、授權、來源連結）見 `photo-credits.json`。
+          - Android versionName 2.5.4／versionCode 10；APK 內置 `index.html`、`images/`、`data/` 資產。
+          - 已安裝 v2.5.3 嘅用戶開啟 App 時應收到更新提示。
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/vocab-photos.yml .github/workflows/vocab-photos2.yml .github/workflows/vocab-photos3.yml .github/workflows/vocab-photos4.yml .github/workflows/vocab-photos5.yml .github/workflows/vocab-photos6.yml .github/workflows/vocab-photos7.yml .github/workflows/vocab-photos8.yml .github/workflows/vocab-photos9.yml .github/workflows/vocab-photos10.yml .github/workflows/vocab-fix-ui.yml .github/workflows/wm-test.yml .github/workflows/release-v254.yml vocab-photo-summary.json
+          git commit -m "清理 v2.5.4 相片轉換暫存工作流程"
+          git push
+          gh release create v2.5.4 sen-kids-learning-v2.5.4.apk --title "v2.5.4 識字活動轉用真實相片" --notes-file notes.md
