@@ -4,33 +4,8 @@
   "summary": {
     "total_entries": 94,
     "unique_words": 84,
-    "photos_unique": 60,
-    "kept_icon": [
-      "蘋果",
-      "地鐵",
-      "飛機",
-      "黑板",
-      "大象",
-      "橙色",
-      "媽媽",
-      "哥哥",
-      "姐姐",
-      "弟弟",
-      "妹妹",
-      "醫生",
-      "廚師",
-      "風",
-      "雲",
-      "雷",
-      "端午節",
-      "復活節",
-      "一",
-      "二",
-      "三",
-      "五",
-      "六",
-      "紅蘿蔔"
-    ],
+    "photos_unique": 84,
+    "kept_icon": [],
     "categories": [
       "基本詞彙",
       "交通工具",
@@ -49,6 +24,15 @@
     ]
   },
   "photos": [
+    {
+      "word": "蘋果",
+      "file": "images/vocab/01-red-apple-fruit.webp",
+      "bytes": 96682,
+      "photographer": "W.carter",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tree_with_red_apples_in_Barkedal_4.jpg",
+      "commons_title": "File:Tree with red apples in Barkedal 4.jpg"
+    },
     {
       "word": "香蕉",
       "file": "images/vocab/02-banana-fruit.webp",
@@ -167,6 +151,24 @@
       "commons_title": "File:LTZ1328-19-20241030-160332.jpg"
     },
     {
+      "word": "地鐵",
+      "file": "images/vocab/15-metro-train-station.webp",
+      "bytes": 58504,
+      "photographer": "Wilfredo Rodríguez (Wilfredor)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Metro_de_S%C3%A3o_Paulo,_Sa%C3%BAde_Station,_Brazil.jpg",
+      "commons_title": "File:Metro de São Paulo, Saúde Station, Brazil.jpg"
+    },
+    {
+      "word": "飛機",
+      "file": "images/vocab/16-airplane-aircraft.webp",
+      "bytes": 34846,
+      "photographer": "Julian Herzog (Website)",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Commonwealth_Aircraft_Corporation_CA-18_Mustang_Mk.21_Jersey_Jerk_44-15152_Duxford_2024_02.jpg",
+      "commons_title": "File:Commonwealth Aircraft Corporation CA-18 Mustang Mk.21 Jersey Jerk 44-15152 Duxford 2024 02.jpg"
+    },
+    {
       "word": "船",
       "file": "images/vocab/17-boat-ship.webp",
       "bytes": 50040,
@@ -275,6 +277,15 @@
       "commons_title": "File:Beautiful_Baroque_gilded_table_from_the_Cinquantenaire_Museum_(Bruxelles,_Belgium).jpg"
     },
     {
+      "word": "黑板",
+      "file": "images/vocab/29-blackboard-classroom.webp",
+      "bytes": 57318,
+      "photographer": "AKA MBG",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Summer_empty_classroom,_blackboard_and_flowers_on_tables,_2023.jpg",
+      "commons_title": "File:Summer empty classroom, blackboard and flowers on tables, 2023.jpg"
+    },
+    {
       "word": "兔",
       "file": "images/vocab/30-rabbit-animal.webp",
       "bytes": 61708,
@@ -282,6 +293,15 @@
       "licence": "CC BY 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Rcdo.jpg",
       "commons_title": "File:Oryctolagus_cuniculus_Rcdo.jpg"
+    },
+    {
+      "word": "大象",
+      "file": "images/vocab/31-elephant-animal.webp",
+      "bytes": 52876,
+      "photographer": "Basile Morin",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sitting_Asian_elephant_(Elephas_maximus)_bathing_in_Tad_Lo_river,_Laos.jpg",
+      "commons_title": "File:Sitting Asian elephant (Elephas maximus) bathing in Tad Lo river, Laos.jpg"
     },
     {
       "word": "獅子",
@@ -401,6 +421,15 @@
       "commons_title": "File:Champ_de_blé_Côte-d'Or_Bourgogne_avril_2014.jpg"
     },
     {
+      "word": "橙色",
+      "file": "images/vocab/45-orange-paint-colour.webp",
+      "bytes": 39078,
+      "photographer": "Charles01",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tractor_Pampa_by_IAME_at_Schaffen-Diest.JPG",
+      "commons_title": "File:Tractor Pampa by IAME at Schaffen-Diest.JPG"
+    },
+    {
       "word": "紫色",
       "file": "images/vocab/46-purple-paint-colour.webp",
       "bytes": 23364,
@@ -417,6 +446,60 @@
       "licence": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Father%27s_love_%28cropped%29.jpg",
       "commons_title": "File:Father's_love_(cropped).jpg"
+    },
+    {
+      "word": "媽媽",
+      "file": "images/vocab/48-mother-woman-portrait.webp",
+      "bytes": 63528,
+      "photographer": "FOTO:Fortepan — ID 19450: Adományozó/Donor: Hirschler András. archive copy at the Wayback Machine",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mother,_woman,_newborn,_double_portrait_Fortepan_19450.jpg",
+      "commons_title": "File:Mother, woman, newborn, double portrait Fortepan 19450.jpg"
+    },
+    {
+      "word": "哥哥",
+      "file": "images/vocab/49-older-brother-boy.webp",
+      "bytes": 20974,
+      "photographer": "OxyLight",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Older_Brother_(circa_2013).png",
+      "commons_title": "File:Older Brother (circa 2013).png"
+    },
+    {
+      "word": "姐姐",
+      "file": "images/vocab/50-older-sister-girl.webp",
+      "bytes": 30626,
+      "photographer": "Basher Eyre",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:An_old_friend_of_my_sister_-_geograph.org.uk_-_835690.jpg",
+      "commons_title": "File:An old friend of my sister - geograph.org.uk - 835690.jpg"
+    },
+    {
+      "word": "弟弟",
+      "file": "images/vocab/51-young-boy-child.webp",
+      "bytes": 48440,
+      "photographer": "Maurice Ward",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Newfoundland_split_tree_superstition.jpg",
+      "commons_title": "File:Newfoundland split tree superstition.jpg"
+    },
+    {
+      "word": "妹妹",
+      "file": "images/vocab/52-young-girl-child.webp",
+      "bytes": 14274,
+      "photographer": "George Anton Groeschl",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nagoya-mother-with-child-ca1945-post-WWII.jpg",
+      "commons_title": "File:Nagoya-mother-with-child-ca1945-post-WWII.jpg"
+    },
+    {
+      "word": "醫生",
+      "file": "images/vocab/53-doctor-hospital.webp",
+      "bytes": 29150,
+      "photographer": "Alberto Giuliani",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Covid-19_San_Salvatore_09.jpg",
+      "commons_title": "File:Covid-19 San Salvatore 09.jpg"
     },
     {
       "word": "消防員",
@@ -455,6 +538,15 @@
       "commons_title": "File:Woman_at_work,_Gujarat.jpg"
     },
     {
+      "word": "廚師",
+      "file": "images/vocab/58-chef-kitchen.webp",
+      "bytes": 42872,
+      "photographer": "Basile Morin",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg",
+      "commons_title": "File:Kappabashi-dori streetcorner (Kitchen town - southern end) a sunny morning in Tokyo Japan.jpg"
+    },
+    {
       "word": "雨",
       "file": "images/vocab/59-rain-weather.webp",
       "bytes": 70328,
@@ -471,6 +563,33 @@
       "licence": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:CargoNet_Di_12_Euro_4000_L%C3%B8nsdal_-_Bolna.jpg",
       "commons_title": "File:CargoNet_Di_12_Euro_4000_Lønsdal_-_Bolna.jpg"
+    },
+    {
+      "word": "風",
+      "file": "images/vocab/61-wind-blowing-trees.webp",
+      "bytes": 34288,
+      "photographer": "Bill Nicholls",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blowing_in_the_wind_-_geograph.org.uk_-_857134.jpg",
+      "commons_title": "File:Blowing in the wind - geograph.org.uk - 857134.jpg"
+    },
+    {
+      "word": "雲",
+      "file": "images/vocab/62-clouds-sky.webp",
+      "bytes": 23702,
+      "photographer": "ADARSHluck",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cirrus_uncinus_clouds_in_the_morning_sky.jpg",
+      "commons_title": "File:Cirrus uncinus clouds in the morning sky.jpg"
+    },
+    {
+      "word": "雷",
+      "file": "images/vocab/63-lightning-storm.webp",
+      "bytes": 17360,
+      "photographer": "Maxime Raynal from France",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+      "commons_title": "File:Port and lighthouse overnight storm with lightning in Port-la-Nouvelle.jpg"
     },
     {
       "word": "彩虹",
@@ -518,6 +637,51 @@
       "commons_title": "File:Mid-Autumn_Festival-beijing.jpg"
     },
     {
+      "word": "端午節",
+      "file": "images/vocab/69-dragon-boat-festival.webp",
+      "bytes": 51228,
+      "photographer": "Steve  Fareham",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leeds_Waterfront_festival_dragon_boat_racing_-_geograph.org.uk_-_3017363.jpg",
+      "commons_title": "File:Leeds Waterfront festival dragon boat racing - geograph.org.uk - 3017363.jpg"
+    },
+    {
+      "word": "復活節",
+      "file": "images/vocab/70-easter-eggs.webp",
+      "bytes": 44718,
+      "photographer": "Kenneth  Allen",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Big_Easter_eggs,_Castlederg_-_geograph.org.uk_-_4885026.jpg",
+      "commons_title": "File:Big Easter eggs, Castlederg - geograph.org.uk - 4885026.jpg"
+    },
+    {
+      "word": "一",
+      "file": "images/vocab/71-wooden-number-one-toy.webp",
+      "bytes": 26406,
+      "photographer": "Jonatan Svensson Glad",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_wooden_cats_and_one_real_cat_(1).jpg",
+      "commons_title": "File:Two wooden cats and one real cat (1).jpg"
+    },
+    {
+      "word": "二",
+      "file": "images/vocab/72-wooden-number-two-toy.webp",
+      "bytes": 26406,
+      "photographer": "Jonatan Svensson Glad",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_wooden_cats_and_one_real_cat_(1).jpg",
+      "commons_title": "File:Two wooden cats and one real cat (1).jpg"
+    },
+    {
+      "word": "三",
+      "file": "images/vocab/73-wooden-number-three-toy.webp",
+      "bytes": 18958,
+      "photographer": "The Portable Antiquities Scheme, Stuart Wyatt, 2017-01-24 11:04:11",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_late_Post_Medieval_cast_copper_alloy_toy_miniature_cannon,_dating_17th-19th_century._(FindID_812455).jpg",
+      "commons_title": "File:A late Post Medieval cast copper alloy toy miniature cannon, dating 17th-19th century. (FindID 812455).jpg"
+    },
+    {
       "word": "四",
       "file": "images/vocab/74-wooden-number-four-toy.webp",
       "bytes": 908,
@@ -525,6 +689,24 @@
       "licence": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Vier.jpg",
       "commons_title": "File:Vier.jpg"
+    },
+    {
+      "word": "五",
+      "file": "images/vocab/75-wooden-number-five-toy.webp",
+      "bytes": 27998,
+      "photographer": "Doug Bowman from DeKalb IL, USA",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Whatever_Happened_to_Baby_Jane_-_Flickr_-_Bistrosavage.jpg",
+      "commons_title": "File:Whatever Happened to Baby Jane - Flickr - Bistrosavage.jpg"
+    },
+    {
+      "word": "六",
+      "file": "images/vocab/76-wooden-number-six-toy.webp",
+      "bytes": 8274,
+      "photographer": "Unknown",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Toy,_picnic_basket_(AM_1937.45-1).jpg",
+      "commons_title": "File:Toy, picnic basket (AM 1937.45-1).jpg"
     },
     {
       "word": "橙",
@@ -552,6 +734,15 @@
       "licence": "CC BY 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Grapes%2C_Rostov-on-Don%2C_Russia.jpg",
       "commons_title": "File:Grapes,_Rostov-on-Don,_Russia.jpg"
+    },
+    {
+      "word": "紅蘿蔔",
+      "file": "images/vocab/80-carrot-vegetable.webp",
+      "bytes": 76956,
+      "photographer": "Daderot",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roasted_carrots_with_olive_oil_and_seasoning,_mashed_potato_with_butter,_and_vegetable_tikka_masala_-_Massachusetts.jpg",
+      "commons_title": "File:Roasted carrots with olive oil and seasoning, mashed potato with butter, and vegetable tikka masala - Massachusetts.jpg"
     },
     {
       "word": "火車",

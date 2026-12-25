@@ -2,7 +2,7 @@
 
 ## v2.5.4（2026-12-25）
 
-- 識字活動轉用真實相片：共 94 個詞彙項目（84 個不重複生字），60 個生字改用 Wikimedia Commons 自由授權（CC0／CC BY／CC BY-SA）真實相片，存於 `images/vocab/`（WebP、闊度上限 600px、每張目標 <80KB），離線可用；保留圖示嘅抽象詞：蘋果、地鐵、飛機、黑板、大象、橙色、媽媽、哥哥、姐姐、弟弟、妹妹、醫生、廚師、風、雲、雷、端午節、復活節、一、二、三、五、六、紅蘿蔔。
+- 識字活動轉用真實相片：共 94 個詞彙項目（84 個不重複生字），84 個生字改用 Wikimedia Commons 自由授權（CC0／CC BY／CC BY-SA）真實相片，存於 `images/vocab/`（WebP、闊度上限 600px、每張目標 <80KB），離線可用；保留圖示嘅抽象詞：無。
 - 相片鳴謝（攝影者、授權、來源連結）見 `photo-credits.json`；家長專區亦有鳴謝說明。
 - Android `versionName 2.5.4`／`versionCode 10`；建置時將 `index.html`、`images/`、`data/` 複製入 APK assets。
 
