@@ -1,0 +1,35 @@
+name: Vocab Photos Search Kept
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - name: Search kept words proper UA
+        run: |
+          python3 -u - <<'PY'
+          import re, urllib.parse
+          src=open('.github/workflows/vocab-photos4.yml').read()
+          code=src.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(line[10:] if line.startswith('          ') else line for line in code.splitlines())
+          ua="sen-kids-learning/2.5.4 (https://github.com/jackyson123/sen-kids-learning/issues) python-requests"
+          code=code.replace('sen-kids-learning vocab photos (github.com/jackyson123/sen-kids-learning)',ua)
+          code=code.replace('import re, json, html, io, time, requests','import re, json, html, io, time, urllib.parse, requests')
+          code=re.sub(r"title,ii,lic,artist=hit.*", "title,ii,lic,artist=hit; thumb='https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(title[5:])+'?width=600'", code)
+          code=re.sub(r"thumb='/'.join.*", "pass", code)
+          code=re.sub(r"if thumb\.lower.*", "pass", code)
+          print([l for l in code.splitlines() if 'thumb' in l])
+          exec(compile(code,'search','exec'),{})
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md images photo-credits.json vocab-photo-summary.json
+          git commit -m "v2.5.4 識字相片搜尋補齊保留詞" || echo nothing
+          git push
