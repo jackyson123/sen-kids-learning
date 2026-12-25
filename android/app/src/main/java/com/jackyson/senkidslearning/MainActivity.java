@@ -137,6 +137,7 @@ public class MainActivity extends AppCompatActivity {
         webView.addJavascriptInterface(new SpeechBridge(), "AndroidSpeech");
         webView.addJavascriptInterface(new DownloadBridge(), "AndroidDownload");
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTts");
+        webView.addJavascriptInterface(new AppBridge(), "AndroidApp");
         initTts();
         webView.setWebViewClient(new AppWebViewClient());
         webView.setWebChromeClient(new AppWebChromeClient());
@@ -544,6 +545,27 @@ public class MainActivity extends AppCompatActivity {
                             null);
                 }
             });
+        }
+    }
+
+    // ---------- App 橋（更新通知用）----------
+    private class AppBridge {
+        @JavascriptInterface
+        public String getVersionName() {
+            try {
+                String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                return v == null ? "" : v;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public void openUrl(final String url) {
+            if (url == null) return;
+            final Uri uri = Uri.parse(url);
+            if (!"https".equals(uri.getScheme()) || !"github.com".equals(uri.getHost())) return;
+            runOnUiThread(() -> openExternal(url));
         }
     }
 
