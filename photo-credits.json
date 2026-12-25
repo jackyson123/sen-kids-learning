@@ -3,8 +3,8 @@
   "source": "Wikimedia Commons",
   "summary": {
     "total_entries": 94,
-    "unique_words": 84,
-    "photos_unique": 84,
+    "unique_words": 85,
+    "photos_unique": 85,
     "kept_icon": [],
     "categories": [
       "基本詞彙",
@@ -779,6 +779,15 @@
       "licence": "CC BY 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:VH-SUF_Taking_Off.jpg",
       "commons_title": "File:VH-SUF_Taking_Off.jpg"
+    },
+    {
+      "word": "波",
+      "file": "images/vocab/85-ball.webp",
+      "bytes": 34796,
+      "photographer": "Conrad 7",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Many_balls.jpg",
+      "commons_title": "File:Many_balls.jpg"
     }
   ]
 }
