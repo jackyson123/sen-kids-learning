@@ -8,10 +8,11 @@ Free and open-source child-development learning web app for all children, includ
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
-- 📱 Android app：去 [GitHub Releases v2.5.2](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.2) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
+- 📱 Android app：去 [GitHub Releases v2.5.3](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.3) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
+- **v2.5.3**（2026-12-25）— app 內更新通知（有新版會彈出更新內容，可揀下載或唔更新住）。v2.5.2 用戶要先手動安裝 v2.5.3 一次，之後先會收到新版通知。APK：sen-kids-learning-v2.5.3.apk。
 - **v2.5.2**（2026-12-25）— 固定簽名，之後可直接覆蓋更新；今次需先匯出備份、卸載舊版再安裝。APK：sen-kids-learning-v2.5.2.apk。
 - **v2.5.1**（2026-12-25）— 新 app icon（積木熱氣球），APK：sen-kids-learning-v2.5.1.apk。
 - **v2.5.0**（2026-12-23）— 新增10樣活動：認錢、睇鐘搭車、身體界線、天氣著衫、排隊輪流、聲音大小、屋企地圖、心情天氣、手指操、家長5分鐘。
