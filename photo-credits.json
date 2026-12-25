@@ -4,14 +4,10 @@
   "summary": {
     "total_entries": 94,
     "unique_words": 84,
-    "photos_unique": 5,
+    "photos_unique": 17,
     "kept_icon": [
-      "鳥",
-      "魚",
-      "花",
-      "樹",
+      "蘋果",
       "太陽",
-      "月亮",
       "汽車",
       "學校",
       "老師",
@@ -19,19 +15,15 @@
       "地鐵",
       "飛機",
       "船",
-      "單車",
       "飯",
       "麵包",
       "牛奶",
       "雞蛋",
       "湯",
       "書包",
-      "鉛筆",
-      "書",
       "椅子",
       "桌子",
       "黑板",
-      "兔",
       "大象",
       "獅子",
       "熊貓",
@@ -42,6 +34,7 @@
       "手",
       "腳",
       "耳朵",
+      "紅色",
       "藍色",
       "黃色",
       "綠色",
@@ -64,17 +57,13 @@
       "風",
       "雲",
       "雷",
-      "彩虹",
       "新年",
-      "聖誕節",
       "生日",
-      "中秋節",
       "端午節",
       "復活節",
       "一",
       "二",
       "三",
-      "四",
       "五",
       "六",
       "橙",
@@ -83,7 +72,6 @@
       "紅蘿蔔",
       "火車",
       "的士",
-      "電單車",
       "直升機"
     ],
     "categories": [
@@ -105,49 +93,157 @@
   },
   "photos": [
     {
-      "word": "蘋果",
-      "file": "images/vocab/01-red-apple-fruit.webp",
-      "bytes": 11262,
-      "photographer": "Charlie Marshall from Bristol UK, United Kingdom. thank you to Gordon (Owlnet Photography) for the idea.",
-      "licence": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Veiled_in_Red.jpg",
-      "commons_title": "File:Veiled in Red.jpg"
-    },
-    {
       "word": "香蕉",
       "file": "images/vocab/02-banana-fruit.webp",
-      "bytes": 28970,
-      "photographer": "Mohanramus",
-      "licence": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cut_fruit_Yelakki_banana,_bangalore,_karnataka.jpg",
-      "commons_title": "File:Cut fruit Yelakki banana, bangalore, karnataka.jpg"
+      "bytes": 10952,
+      "photographer": "TimothyPilgrim",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg",
+      "commons_title": "File:Bananavarieties.jpg"
     },
     {
       "word": "貓",
       "file": "images/vocab/03-cat-animal.webp",
-      "bytes": 50818,
-      "photographer": "Basile Morin",
-      "licence": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cat_playing_with_a_lizard.jpg",
-      "commons_title": "File:Cat playing with a lizard.jpg"
+      "bytes": 33176,
+      "photographer": "Karin Langner-Bahmann, upload von Martin Bahmann",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
+      "commons_title": "File:Siam_lilacpoint.jpg"
     },
     {
       "word": "狗",
       "file": "images/vocab/04-dog-animal.webp",
-      "bytes": 53272,
-      "photographer": "Basile Morin",
+      "bytes": 36324,
+      "photographer": "Crkuberan",
       "licence": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Human%E2%80%93canine_friendship_-_girl_hugging_her_dog_tightly_at_golden_hour_in_Laos.jpg",
-      "commons_title": "File:Human–canine friendship - girl hugging her dog tightly at golden hour in Laos.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Lengthy_body_Kanni.jpg",
+      "commons_title": "File:Lengthy_body_Kanni.jpg"
     },
     {
-      "word": "紅色",
-      "file": "images/vocab/41-red-paint-colour.webp",
-      "bytes": 11262,
-      "photographer": "Charlie Marshall from Bristol UK, United Kingdom. thank you to Gordon (Owlnet Photography) for the idea.",
+      "word": "鳥",
+      "file": "images/vocab/05-bird-animal.webp",
+      "bytes": 17194,
+      "photographer": "C. Robiller / naturlichter.de (Hyla meridionalis)",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kleiber_Flug.jpg",
+      "commons_title": "File:Kleiber_Flug.jpg"
+    },
+    {
+      "word": "魚",
+      "file": "images/vocab/06-fish-animal.webp",
+      "bytes": 18526,
+      "photographer": "H. Zell",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balantiocheilos_melanopterus_-_Karlsruhe_Zoo_02_%28cropped%29.jpg",
+      "commons_title": "File:Balantiocheilos_melanopterus_-_Karlsruhe_Zoo_02_(cropped).jpg"
+    },
+    {
+      "word": "花",
+      "file": "images/vocab/07-flower-plant.webp",
+      "bytes": 24436,
+      "photographer": "Ianaré Sévi",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg",
+      "commons_title": "File:Magnolia_grandiflora_-_flower_1.jpg"
+    },
+    {
+      "word": "樹",
+      "file": "images/vocab/08-tree-plant.webp",
+      "bytes": 63340,
+      "photographer": "menergo",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Usamljeni_jasen_-_panoramio_%28cropped%29.jpg",
+      "commons_title": "File:Usamljeni_jasen_-_panoramio_(cropped).jpg"
+    },
+    {
+      "word": "月亮",
+      "file": "images/vocab/10-moon-night-sky.webp",
+      "bytes": 26600,
+      "photographer": "Gregory H. Revera",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+      "commons_title": "File:FullMoon2010.jpg"
+    },
+    {
+      "word": "單車",
+      "file": "images/vocab/18-bicycle.webp",
+      "bytes": 24890,
+      "photographer": "齐健 from Peking, People's Republic of China",
       "licence": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Veiled_in_Red.jpg",
-      "commons_title": "File:Veiled in Red.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Left_side_of_Flying_Pigeon.jpg",
+      "commons_title": "File:Left_side_of_Flying_Pigeon.jpg"
+    },
+    {
+      "word": "鉛筆",
+      "file": "images/vocab/25-pencil.webp",
+      "bytes": 8494,
+      "photographer": "Original uploader was Dmgerman at en.wikipedia",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pencils_hb.jpg",
+      "commons_title": "File:Pencils_hb.jpg"
+    },
+    {
+      "word": "書",
+      "file": "images/vocab/26-open-book.webp",
+      "bytes": 22544,
+      "photographer": "NYC Wanderer (Kevin Eng)",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
+      "commons_title": "File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg"
+    },
+    {
+      "word": "兔",
+      "file": "images/vocab/30-rabbit-animal.webp",
+      "bytes": 52348,
+      "photographer": "JM Ligero Loarte",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Rcdo.jpg",
+      "commons_title": "File:Oryctolagus_cuniculus_Rcdo.jpg"
+    },
+    {
+      "word": "彩虹",
+      "file": "images/vocab/64-rainbow-sky.webp",
+      "bytes": 31424,
+      "photographer": "Eric Rolph at English Wikipedia",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg",
+      "commons_title": "File:Double-alaskan-rainbow.jpg"
+    },
+    {
+      "word": "聖誕節",
+      "file": "images/vocab/66-christmas-tree-celebration.webp",
+      "bytes": 27378,
+      "photographer": "File:NativityChristmasLights.jpg:\nderivative work: Crumpled Fire",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:NativityChristmasLights2.jpg",
+      "commons_title": "File:NativityChristmasLights2.jpg"
+    },
+    {
+      "word": "中秋節",
+      "file": "images/vocab/68-mid-autumn-festival-lantern.webp",
+      "bytes": 30586,
+      "photographer": "Shizhao",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Mid-Autumn_Festival-beijing.jpg",
+      "commons_title": "File:Mid-Autumn_Festival-beijing.jpg"
+    },
+    {
+      "word": "四",
+      "file": "images/vocab/74-wooden-number-four-toy.webp",
+      "bytes": 908,
+      "photographer": "Incompetencia",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vier.jpg",
+      "commons_title": "File:Vier.jpg"
+    },
+    {
+      "word": "電單車",
+      "file": "images/vocab/83-motorcycle.webp",
+      "bytes": 61484,
+      "photographer": "Devanand.j",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istockphoto-114285168-612x612.jpg",
+      "commons_title": "File:Istockphoto-114285168-612x612.jpg"
     }
   ]
 }
