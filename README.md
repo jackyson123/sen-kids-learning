@@ -8,7 +8,7 @@ Free and open-source child-development learning web app for all children, includ
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
-- 📱 Android app：去 [Actions](https://github.com/jackyson123/sen-kids-learning/actions) 下載最新 APK（artifact 叫 `sen-kids-learning-apk`）；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
+- 📱 Android app：去 [GitHub Releases v2.5.0](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.0) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
@@ -29,11 +29,12 @@ Open `index.html` in a browser, or use the links above. No install, no account, 
 
 ## 功能 / Features
 
-18 個學習活動，包括：
+28 樣活動＋6 樣工具。28 個學習活動，包括：
 
 - 認情緒、日常流程卡、識字遊戲、數數遊戲、社交故事、冷靜角落
 - 溝通圖卡、情緒日記、專注力訓練、生活自理教學、獎勵貼紙簿、語言仿說
 - 安全教學、感覺統合遊戲、時間概念、睡眠故事、家長自訂內容、進度報告
+- 認錢遊戲、睇鐘搭車、身體界線安全、天氣著衫、排隊輪流、聲音大小、屋企地圖、心情天氣報告、手指操、家長5分鐘親子任務（2026-12-23 新增）
 
 新加 6 樣工具：
 
@@ -51,7 +52,7 @@ Open `index.html` in a browser, or use the links above. No install, no account, 
 ## 教材包 / Content packs
 
 教材唔再只係痴喺 `index.html` 入面，而係分拆成 `data/packs/` 嘅 JSON 檔案，app 會讀取佢哋。
-現有教材包：交通篇、食物篇、學校篇（每個包有識字詞彙、溝通圖卡同社交故事）。
+現有教材包共十三套：交通、食物、學校、動物、身體、顏色、家庭、職業、天氣、節日、數字、水果蔬菜、交通工具（每個包有識字詞彙、溝通圖卡同社交故事）。
 加新教材包只需要喺 `data/packs/` 加一個檔案，格式睇 `data/README.md`。
 
 ## 意見同分享 / Feedback & sharing
