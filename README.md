@@ -8,11 +8,11 @@ Free and open-source child-development learning web app for all children, includ
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
-- 📱 Android app：去 [GitHub Releases v2.5.1](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.1) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
+- 📱 Android app：去 [GitHub Releases v2.5.2](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.2) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
-- **v2.5.1**（2026-12-25）— 新 app icon（積木熱氣球），APK：sen-kids-learning-v2.5.1.apk。
+- **v2.5.2**（2026-12-25）— 固定簽名，之後可直接覆蓋更新；今次需先匯出備份、卸載舊版再安裝。APK：sen-kids-learning-v2.5.2.apk。 - **v2.5.1**（2026-12-25）— 新 app icon（積木熱氣球），APK：sen-kids-learning-v2.5.1.apk。
 - **v2.5.0**（2026-12-23）— 新增10樣活動：認錢、睇鐘搭車、身體界線、天氣著衫、排隊輪流、聲音大小、屋企地圖、心情天氣、手指操、家長5分鐘。
 - **v2.4.1**（2026-12-23）— 改名做「成長小夥伴」，定位兒童發展學習樂園，適合所有兒童及發展需要支援嘅小朋友。
 - **v2.4.0**（2026-12-05）— 新增 6 樣工具：溝通板（撳字砌句子，即撳即讀）、情緒溫度計（1 至 5 級加冷靜方法）、視覺行事曆（排全日流程）、打印閃卡（印實體卡）、家校溝通手冊（每日一頁）、睡眠飲食記錄（7 日睡眠圖表）；首頁標題改做「SEN 兒童學習｜免費粵語親子學習練習」
