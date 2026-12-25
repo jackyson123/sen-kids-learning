@@ -3615,14 +3615,14 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "word-card"; b.dataset.w = wd.w;
         b.setAttribute("aria-label", "學「"+wd.w+"」呢個字");
-        b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
+        b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
         b.addEventListener("click", function(){ selectWord(wd, true); });
         wordGrid.appendChild(b);
       });
       function selectWord(wd, aloud){
         wordGrid.querySelectorAll(".word-card").forEach(function(b){ b.classList.toggle("sel", b.dataset.w===wd.w); });
         wordStage.innerHTML =
-          '<div class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</div>'
+          '<div class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</div>'
           + '<h3>'+escT(wordDisplay(wd))+'</h3>'
           + '<p class="jyut">'+(isEn() ? "English: " : (isCmn() ? "拼音：" : "粵語拼音："))+escT(wordSub(wd))+'</p>'
           + '<p class="sent">'+escT(wordSent(wd))+'</p>'
@@ -3663,7 +3663,7 @@
           var b = document.createElement("button");
           b.type = "button"; b.className = "quiz-opt";
           b.setAttribute("aria-label", wd.w);
-          b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</span><span>'+escT(wordDisplay(wd))+'</span>';
+          b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</span><span>'+escT(wordDisplay(wd))+'</span>';
           b.addEventListener("click", function(){ answerWordQuiz(b, wd); });
           box.appendChild(b);
         });
@@ -5368,7 +5368,7 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "word-card"; b.dataset.w = wd.w;
         b.setAttribute("aria-label", "學「"+wd.w+"」呢個字");
-        b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
+        b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
         b.addEventListener("click", function(){ selectWord(wd, true); });
         wordGrid.appendChild(b);
         customEntries.push({ type:"生字 · 已加去「識字遊戲」", label:t, icon:wd.icon, color:wd.color,
@@ -5589,7 +5589,7 @@
             var b = document.createElement("button");
             b.type = "button"; b.className = "word-card"; b.dataset.w = wd.w;
             b.setAttribute("aria-label", "學「"+wd.w+"」呢個字");
-            b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
+            b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
             b.addEventListener("click", function(){ selectWord(wd, true); });
             wordGrid.appendChild(b);
             customEntries.push({ type:"生字 · 已加去「識字遊戲」", label:wd.w, icon:wd.icon, color:wd.color,
@@ -5851,7 +5851,7 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "word-card"; b.dataset.w = wd.w;
         b.setAttribute("aria-label", "學「"+wd.w+"」呢個字");
-        b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
+        b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
         b.addEventListener("click", function(){ selectWord(wd, true); });
         wordGrid.appendChild(b);
         return b;
@@ -6018,7 +6018,7 @@
             var b = document.createElement("button");
             b.type = "button"; b.className = "word-card"; b.dataset.w = wd.w;
             b.setAttribute("aria-label", "學「"+wd.w+"」呢個字");
-            b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+iconSVG(wd.icon)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
+            b.innerHTML = '<span class="wic" style="background:'+wd.color+'">'+vocabVisual(wd)+'</span><span class="ww">'+escT(wordDisplay(wd))+'</span><span class="wj">'+escT(wordSub(wd))+'</span>';
             b.addEventListener("click", function(){ selectWord(wd, true); });
             wordGrid.appendChild(b);
             customEntries.push({ type:"生字 · 已加去「識字遊戲」（共享匯入）", label:wd.w, icon:wd.icon, color:wd.color,
@@ -7735,7 +7735,7 @@
             prompt: L3("邊個係「" + wordDisplay(target) + "」？", "Which one is “" + wordSub(target) + "”?"),
             extra: "",
             options: shuffle([target].concat(others)).map(function(wd){
-              return { html: '<span class="wic" style="background:' + wd.color + '">' + iconSVG(wd.icon) + '</span><span>' + escT(wordDisplay(wd)) + '</span>', ok: wd.w === target.w };
+              return { html: '<span class="wic" style="background:' + wd.color + '">' + vocabVisual(wd) + '</span><span>' + escT(wordDisplay(wd)) + '</span>', ok: wd.w === target.w };
             }) };
         }
         if(kind === "emo"){
@@ -8321,7 +8321,7 @@
           cur.label = wordDisplay(wd);
           visual.className = "vq-visual";
           visual.style.background = wd.color;
-          visual.innerHTML = iconSVG(wd.icon);
+          visual.innerHTML = vocabVisual(wd);
           qEl.textContent = L3("呢個係咩？講出嚟！", "What is this? Say it!");
           subEl.textContent = L3("㩒個大咪掣，講出呢個生字。", "Tap the big mic button and say this word.");
           var othersW = shuffle(WORDS.filter(function(x){ return x.w !== wd.w; })).slice(0, 2);
