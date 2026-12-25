@@ -4,59 +4,24 @@
   "summary": {
     "total_entries": 94,
     "unique_words": 84,
-    "photos_unique": 19,
+    "photos_unique": 60,
     "kept_icon": [
       "蘋果",
-      "太陽",
-      "汽車",
-      "學校",
-      "老師",
-      "巴士",
       "地鐵",
       "飛機",
-      "船",
-      "飯",
-      "麵包",
-      "牛奶",
-      "雞蛋",
-      "湯",
-      "書包",
-      "椅子",
-      "桌子",
       "黑板",
       "大象",
-      "獅子",
-      "熊貓",
-      "蝴蝶",
-      "鼻子",
-      "嘴巴",
-      "手",
-      "腳",
-      "耳朵",
-      "紅色",
-      "藍色",
-      "黃色",
-      "綠色",
       "橙色",
-      "紫色",
-      "爸爸",
       "媽媽",
       "哥哥",
       "姐姐",
       "弟弟",
       "妹妹",
       "醫生",
-      "消防員",
-      "警察",
-      "司機",
-      "農夫",
       "廚師",
-      "雨",
-      "雪",
       "風",
       "雲",
       "雷",
-      "新年",
       "端午節",
       "復活節",
       "一",
@@ -64,13 +29,7 @@
       "三",
       "五",
       "六",
-      "橙",
-      "西瓜",
-      "葡萄",
-      "紅蘿蔔",
-      "火車",
-      "的士",
-      "直升機"
+      "紅蘿蔔"
     ],
     "categories": [
       "基本詞彙",
@@ -102,7 +61,7 @@
     {
       "word": "貓",
       "file": "images/vocab/03-cat-animal.webp",
-      "bytes": 33176,
+      "bytes": 33830,
       "photographer": "Karin Langner-Bahmann, upload von Martin Bahmann",
       "licence": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
@@ -111,7 +70,7 @@
     {
       "word": "狗",
       "file": "images/vocab/04-dog-animal.webp",
-      "bytes": 36324,
+      "bytes": 45602,
       "photographer": "Crkuberan",
       "licence": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Lengthy_body_Kanni.jpg",
@@ -129,7 +88,7 @@
     {
       "word": "魚",
       "file": "images/vocab/06-fish-animal.webp",
-      "bytes": 18526,
+      "bytes": 21600,
       "photographer": "H. Zell",
       "licence": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Balantiocheilos_melanopterus_-_Karlsruhe_Zoo_02_%28cropped%29.jpg",
@@ -138,7 +97,7 @@
     {
       "word": "花",
       "file": "images/vocab/07-flower-plant.webp",
-      "bytes": 24436,
+      "bytes": 28332,
       "photographer": "Ianaré Sévi",
       "licence": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg",
@@ -147,29 +106,137 @@
     {
       "word": "樹",
       "file": "images/vocab/08-tree-plant.webp",
-      "bytes": 63340,
+      "bytes": 76844,
       "photographer": "menergo",
       "licence": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Usamljeni_jasen_-_panoramio_%28cropped%29.jpg",
       "commons_title": "File:Usamljeni_jasen_-_panoramio_(cropped).jpg"
     },
     {
+      "word": "太陽",
+      "file": "images/vocab/09-sun-sky.webp",
+      "bytes": 6614,
+      "photographer": "Jessie Eastland",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg",
+      "commons_title": "File:Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg"
+    },
+    {
       "word": "月亮",
       "file": "images/vocab/10-moon-night-sky.webp",
-      "bytes": 26600,
-      "photographer": "Gregory H. Revera",
-      "licence": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
-      "commons_title": "File:FullMoon2010.jpg"
+      "bytes": 67960,
+      "photographer": "Achituv",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:FullMoon2020.jpg",
+      "commons_title": "File:FullMoon2020.jpg"
+    },
+    {
+      "word": "汽車",
+      "file": "images/vocab/11-car-vehicle.webp",
+      "bytes": 31716,
+      "photographer": "Daniel Lu (User:dllu)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:White_Toyota_Corolla_sedan_in_San_Jose_California_dllu.jpg",
+      "commons_title": "File:White_Toyota_Corolla_sedan_in_San_Jose_California_dllu.jpg"
+    },
+    {
+      "word": "學校",
+      "file": "images/vocab/12-school-building.webp",
+      "bytes": 28974,
+      "photographer": "S. Kleinmichel",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%E2%84%962_%D0%B3._%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%82%D1%83%D1%80%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%B0.jpg",
+      "commons_title": "File:Школа_№2_г._Краснотурьинска.jpg"
+    },
+    {
+      "word": "老師",
+      "file": "images/vocab/13-teacher-classroom.webp",
+      "bytes": 37538,
+      "photographer": "Harrison Keely",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_public_high_school_teacher_in_a_classroom_in_the_United_States_08.jpg",
+      "commons_title": "File:A_public_high_school_teacher_in_a_classroom_in_the_United_States_08.jpg"
+    },
+    {
+      "word": "巴士",
+      "file": "images/vocab/14-bus-vehicle.webp",
+      "bytes": 58224,
+      "photographer": "SIA321",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LTZ1328-19-20241030-160332.jpg",
+      "commons_title": "File:LTZ1328-19-20241030-160332.jpg"
+    },
+    {
+      "word": "船",
+      "file": "images/vocab/17-boat-ship.webp",
+      "bytes": 50040,
+      "photographer": "Ajepbah",
+      "licence": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Containerterminal_Altenwerder_%28Hamburg-Altenwerder%29.Iris_Bolten.4.phb.ajb.jpg",
+      "commons_title": "File:Containerterminal_Altenwerder_(Hamburg-Altenwerder).Iris_Bolten.4.phb.ajb.jpg"
     },
     {
       "word": "單車",
       "file": "images/vocab/18-bicycle.webp",
-      "bytes": 24890,
+      "bytes": 28836,
       "photographer": "齐健 from Peking, People's Republic of China",
       "licence": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Left_side_of_Flying_Pigeon.jpg",
       "commons_title": "File:Left_side_of_Flying_Pigeon.jpg"
+    },
+    {
+      "word": "飯",
+      "file": "images/vocab/19-cooked-rice-bowl.webp",
+      "bytes": 10916,
+      "photographer": "Ocdp",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Meshi_001.jpg",
+      "commons_title": "File:Meshi_001.jpg"
+    },
+    {
+      "word": "麵包",
+      "file": "images/vocab/20-bread-loaf.webp",
+      "bytes": 68440,
+      "photographer": "3268zauber",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Korb_mit_Br%C3%B6tchen.JPG",
+      "commons_title": "File:Korb_mit_Brötchen.JPG"
+    },
+    {
+      "word": "牛奶",
+      "file": "images/vocab/21-glass-of-milk.webp",
+      "bytes": 13314,
+      "photographer": "NIAID",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_%2833657535532%29.jpg",
+      "commons_title": "File:Glass_of_Milk_(33657535532).jpg"
+    },
+    {
+      "word": "雞蛋",
+      "file": "images/vocab/22-eggs-food.webp",
+      "bytes": 11796,
+      "photographer": "Horacio Cambeiro",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Huevo_frito.jpg",
+      "commons_title": "File:Huevo_frito.jpg"
+    },
+    {
+      "word": "湯",
+      "file": "images/vocab/23-bowl-of-soup.webp",
+      "bytes": 65506,
+      "photographer": "Petar Milošević",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Asparagus_soup_%28spargelsuppe%29.jpg",
+      "commons_title": "File:Asparagus_soup_(spargelsuppe).jpg"
+    },
+    {
+      "word": "書包",
+      "file": "images/vocab/24-school-backpack.webp",
+      "bytes": 34966,
+      "photographer": "de:Benutzer:sjr",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rucksack1.jpg",
+      "commons_title": "File:Rucksack1.jpg"
     },
     {
       "word": "鉛筆",
@@ -183,20 +250,65 @@
     {
       "word": "書",
       "file": "images/vocab/26-open-book.webp",
-      "bytes": 22544,
+      "bytes": 27066,
       "photographer": "NYC Wanderer (Kevin Eng)",
       "licence": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
       "commons_title": "File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg"
     },
     {
+      "word": "椅子",
+      "file": "images/vocab/27-chair-furniture.webp",
+      "bytes": 15728,
+      "photographer": "Thomas Chippendale",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Set_of_fourteen_side_chairs_MET_DP110780.jpg",
+      "commons_title": "File:Set_of_fourteen_side_chairs_MET_DP110780.jpg"
+    },
+    {
+      "word": "桌子",
+      "file": "images/vocab/28-table-furniture.webp",
+      "bytes": 39050,
+      "photographer": "Neoclassicism Enthusiast",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Baroque_gilded_table_from_the_Cinquantenaire_Museum_%28Bruxelles%2C_Belgium%29.jpg",
+      "commons_title": "File:Beautiful_Baroque_gilded_table_from_the_Cinquantenaire_Museum_(Bruxelles,_Belgium).jpg"
+    },
+    {
       "word": "兔",
       "file": "images/vocab/30-rabbit-animal.webp",
-      "bytes": 52348,
+      "bytes": 61708,
       "photographer": "JM Ligero Loarte",
       "licence": "CC BY 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Rcdo.jpg",
       "commons_title": "File:Oryctolagus_cuniculus_Rcdo.jpg"
+    },
+    {
+      "word": "獅子",
+      "file": "images/vocab/32-lion-animal.webp",
+      "bytes": 36306,
+      "photographer": "Giles Laurent",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+      "commons_title": "File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+      "word": "熊貓",
+      "file": "images/vocab/33-giant-panda.webp",
+      "bytes": 46724,
+      "photographer": "J. Patrick Fischer",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+      "commons_title": "File:Grosser_Panda.JPG"
+    },
+    {
+      "word": "蝴蝶",
+      "file": "images/vocab/34-butterfly-insect.webp",
+      "bytes": 48588,
+      "photographer": "fesoj",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_%28by%29.jpg",
+      "commons_title": "File:Fesoj_-_Papilio_machaon_(by).jpg"
     },
     {
       "word": "眼睛",
@@ -208,13 +320,175 @@
       "commons_title": "File:Eye iris.jpg"
     },
     {
+      "word": "鼻子",
+      "file": "images/vocab/36-human-nose-face.webp",
+      "bytes": 6010,
+      "photographer": "Franco Folini",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fort_Ross_Elena_wearing_Traditional_Russian_Costume_%28cropped%29.jpg",
+      "commons_title": "File:Fort_Ross_Elena_wearing_Traditional_Russian_Costume_(cropped).jpg"
+    },
+    {
+      "word": "嘴巴",
+      "file": "images/vocab/37-human-mouth-lips.webp",
+      "bytes": 34614,
+      "photographer": "Eric Kilby from Somerville, MA, USA",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lion_Showing_off_His_Mouth_%2821454262492%29.jpg",
+      "commons_title": "File:Lion_Showing_off_His_Mouth_(21454262492).jpg"
+    },
+    {
+      "word": "手",
+      "file": "images/vocab/38-human-hand.webp",
+      "bytes": 17136,
+      "photographer": "Genusfotografen (Tomas Gunnarsson) / Wikimedia",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand%2C_fingers_-_back.jpg",
+      "commons_title": "File:Hand,_fingers_-_back.jpg"
+    },
+    {
+      "word": "腳",
+      "file": "images/vocab/39-human-foot.webp",
+      "bytes": 10724,
+      "photographer": "Genusfotografen (Tomas Gunnarsson) / Wikimedia",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Foot_on_white_background.jpg",
+      "commons_title": "File:Foot_on_white_background.jpg"
+    },
+    {
+      "word": "耳朵",
+      "file": "images/vocab/40-human-ear.webp",
+      "bytes": 43408,
+      "photographer": "Genusfotografen (Tomas Gunnarsson) / Wikimedia Sverige",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Human_right_ear_%28cropped%29.jpg",
+      "commons_title": "File:Human_right_ear_(cropped).jpg"
+    },
+    {
+      "word": "紅色",
+      "file": "images/vocab/41-red-paint-colour.webp",
+      "bytes": 47772,
+      "photographer": "Sander van der Wel from Netherlands",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Delicious_fresh_strawberries_%284735910403%29.jpg",
+      "commons_title": "File:Delicious_fresh_strawberries_(4735910403).jpg"
+    },
+    {
+      "word": "藍色",
+      "file": "images/vocab/42-blue-paint-colour.webp",
+      "bytes": 58508,
+      "photographer": "NOAA-JMA",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Earth-in-true-color-himawari-09.jpg",
+      "commons_title": "File:Earth-in-true-color-himawari-09.jpg"
+    },
+    {
+      "word": "黃色",
+      "file": "images/vocab/43-yellow-paint-colour.webp",
+      "bytes": 76362,
+      "photographer": "Mark Robinson",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cornwall_Daffodils.jpg",
+      "commons_title": "File:Cornwall_Daffodils.jpg"
+    },
+    {
+      "word": "綠色",
+      "file": "images/vocab/44-green-paint-colour.webp",
+      "bytes": 54592,
+      "photographer": "Myrabella",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Champ_de_bl%C3%A9_C%C3%B4te-d%27Or_Bourgogne_avril_2014.jpg",
+      "commons_title": "File:Champ_de_blé_Côte-d'Or_Bourgogne_avril_2014.jpg"
+    },
+    {
+      "word": "紫色",
+      "file": "images/vocab/46-purple-paint-colour.webp",
+      "bytes": 23364,
+      "photographer": "Diliff",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Iris_sanguinea_cultivar%2C_Wakehurst_Place%2C_UK_-_Diliff.jpg",
+      "commons_title": "File:Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg"
+    },
+    {
+      "word": "爸爸",
+      "file": "images/vocab/47-father-man-portrait.webp",
+      "bytes": 27554,
+      "photographer": "Hripsime Poghosyan",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Father%27s_love_%28cropped%29.jpg",
+      "commons_title": "File:Father's_love_(cropped).jpg"
+    },
+    {
+      "word": "消防員",
+      "file": "images/vocab/54-firefighter-uniform.webp",
+      "bytes": 25292,
+      "photographer": "DallasPenner",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:FiremenFightBurningBarn.jpg",
+      "commons_title": "File:FiremenFightBurningBarn.jpg"
+    },
+    {
+      "word": "警察",
+      "file": "images/vocab/55-police-officer-uniform.webp",
+      "bytes": 29500,
+      "photographer": "West Midlands Police from West Midlands, United Kingdom",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Day_273_-_West_Midlands_Police_-_Policing_outside_the_Bullring_%288033001219%29.jpg",
+      "commons_title": "File:Day_273_-_West_Midlands_Police_-_Policing_outside_the_Bullring_(8033001219).jpg"
+    },
+    {
+      "word": "司機",
+      "file": "images/vocab/56-bus-driver.webp",
+      "bytes": 33744,
+      "photographer": "Mrdavo85",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Driver_Dave_Marshall_The_Friendly_Bus_Driver.jpg",
+      "commons_title": "File:Driver_Dave_Marshall_The_Friendly_Bus_Driver.jpg"
+    },
+    {
+      "word": "農夫",
+      "file": "images/vocab/57-farmer-field.webp",
+      "bytes": 72442,
+      "photographer": "Bernard Gagnon",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_at_work%2C_Gujarat.jpg",
+      "commons_title": "File:Woman_at_work,_Gujarat.jpg"
+    },
+    {
+      "word": "雨",
+      "file": "images/vocab/59-rain-weather.webp",
+      "bytes": 70328,
+      "photographer": "W.carter",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg",
+      "commons_title": "File:Hard_rain_on_a_roof.jpg"
+    },
+    {
+      "word": "雪",
+      "file": "images/vocab/60-snow-weather.webp",
+      "bytes": 17978,
+      "photographer": "Kabelleger / David Gubler (http://www.bahnbilder.ch).",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:CargoNet_Di_12_Euro_4000_L%C3%B8nsdal_-_Bolna.jpg",
+      "commons_title": "File:CargoNet_Di_12_Euro_4000_Lønsdal_-_Bolna.jpg"
+    },
+    {
       "word": "彩虹",
       "file": "images/vocab/64-rainbow-sky.webp",
-      "bytes": 31424,
+      "bytes": 38500,
       "photographer": "Eric Rolph at English Wikipedia",
       "licence": "CC BY-SA 2.5",
       "source": "https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg",
       "commons_title": "File:Double-alaskan-rainbow.jpg"
+    },
+    {
+      "word": "新年",
+      "file": "images/vocab/65-chinese-new-year-celebration.webp",
+      "bytes": 69318,
+      "photographer": "Michael Elleray from England, United Kingdom",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kung_Hei_Fat_Choi%21_%286834861529%29.jpg",
+      "commons_title": "File:Kung_Hei_Fat_Choi!_(6834861529).jpg"
     },
     {
       "word": "聖誕節",
@@ -228,16 +502,16 @@
     {
       "word": "生日",
       "file": "images/vocab/67-birthday-cake-candles.webp",
-      "bytes": 49366,
-      "photographer": "Fir0002 at the English Wikipedia project",
-      "licence": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Birthday_cake.jpg",
-      "commons_title": "File:Birthday cake.jpg"
+      "bytes": 46914,
+      "photographer": "Mbachris",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rwandan_family_birthday.jpg",
+      "commons_title": "File:Rwandan_family_birthday.jpg"
     },
     {
       "word": "中秋節",
       "file": "images/vocab/68-mid-autumn-festival-lantern.webp",
-      "bytes": 30586,
+      "bytes": 34048,
       "photographer": "Shizhao",
       "licence": "CC BY-SA 2.5",
       "source": "https://commons.wikimedia.org/wiki/File:Mid-Autumn_Festival-beijing.jpg",
@@ -253,6 +527,51 @@
       "commons_title": "File:Vier.jpg"
     },
     {
+      "word": "橙",
+      "file": "images/vocab/77-orange-fruit.webp",
+      "bytes": 18386,
+      "photographer": "Ivar Leidus",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "commons_title": "File:Oranges_-_whole-halved-segment.jpg"
+    },
+    {
+      "word": "西瓜",
+      "file": "images/vocab/78-watermelon-fruit.webp",
+      "bytes": 54056,
+      "photographer": "Fred Hsu (Wikipedia:User:Fred Hsu on en.wikipedia)",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+      "commons_title": "File:Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg"
+    },
+    {
+      "word": "葡萄",
+      "file": "images/vocab/79-grapes-fruit.webp",
+      "bytes": 29838,
+      "photographer": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grapes%2C_Rostov-on-Don%2C_Russia.jpg",
+      "commons_title": "File:Grapes,_Rostov-on-Don,_Russia.jpg"
+    },
+    {
+      "word": "火車",
+      "file": "images/vocab/81-train-railway.webp",
+      "bytes": 68962,
+      "photographer": "Алексей Задонский",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%B5%D0%B7%D0%B4_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%B3%D0%BE%D1%80%D1%8B_%D0%A8%D0%B0%D1%82%D1%80%D0%B8%D1%89%D0%B5._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg",
+      "commons_title": "File:Поезд_на_фоне_горы_Шатрище._Воронежская_область.jpg"
+    },
+    {
+      "word": "的士",
+      "file": "images/vocab/82-taxi-cab.webp",
+      "bytes": 13254,
+      "photographer": "Petar Milošević",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:TAXI.jpg",
+      "commons_title": "File:TAXI.jpg"
+    },
+    {
       "word": "電單車",
       "file": "images/vocab/83-motorcycle.webp",
       "bytes": 61484,
@@ -260,6 +579,15 @@
       "licence": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Istockphoto-114285168-612x612.jpg",
       "commons_title": "File:Istockphoto-114285168-612x612.jpg"
+    },
+    {
+      "word": "直升機",
+      "file": "images/vocab/84-helicopter.webp",
+      "bytes": 45146,
+      "photographer": "Fly45yt",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:VH-SUF_Taking_Off.jpg",
+      "commons_title": "File:VH-SUF_Taking_Off.jpg"
     }
   ]
 }
