@@ -1,0 +1,40 @@
+name: Vocab Photos UA Fixed
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - name: Fetch all slices with proper UA and merge
+        run: |
+          python3 -u - <<'PY'
+          import os, shutil
+          src=open('.github/workflows/vocab-photos6.yml').read()
+          blocks=src.split("<<'PY'")[1:]
+          codes=[]
+          for b in blocks:
+              code=b.split('\n          PY',1)[0]
+              code='\n'.join(line[10:] if line.startswith('          ') else line for line in code.splitlines())
+              codes.append(code)
+          ua="sen-kids-learning/2.5.4 (https://github.com/jackyson123/sen-kids-learning/issues) python-requests"
+          codes[0]=codes[0].replace('sen-kids-learning vocab photos (github.com/jackyson123/sen-kids-learning)',ua)
+          for part in range(4):
+              os.environ['PART']=str(part)
+              if os.path.exists('out'): shutil.rmtree('out')
+              exec(compile(codes[0],'slice','exec'),{})
+              os.makedirs(f'artifacts/slice-{part}',exist_ok=True)
+              shutil.copytree('out',f'artifacts/slice-{part}',dirs_exist_ok=True)
+          exec(compile(codes[1],'merge','exec'),{})
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md images photo-credits.json vocab-photo-summary.json
+          git commit -m "v2.5.4 識字相片補齊（Wikimedia Commons）" || echo nothing
+          git push
