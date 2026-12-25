@@ -1,0 +1,32 @@
+name: Vocab Fix UI
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inject vocab photo map and CSS
+        run: |
+          python3 -u - <<'PY'
+          import json, os
+          credits=json.load(open('photo-credits.json'))['photos']
+          photos={c['word']:c['file'] for c in credits if os.path.exists(c['file'])}
+          print('photos',len(photos))
+          s=open('index.html').read()
+          print('before VOCAB_PHOTOS',s.count('VOCAB_PHOTOS'),'vocabVisual',s.count('vocabVisual'),'vocab-photo',s.count('vocab-photo'))
+          inject='<style>.wic:has(.vocab-photo){overflow:hidden;padding:0}.vocab-photo{width:100%;height:100%;min-height:96px;object-fit:cover;border-radius:14px;display:block}</style><script>var VOCAB_PHOTOS='+json.dumps(photos,ensure_ascii=False)+';function vocabVisual(wd){var p=VOCAB_PHOTOS[wd.w];if(p)return \'<img class="vocab-photo" src="\'+p+\'" alt="\'+wd.w+\'" loading="lazy">\';return iconSVG(wd.icon);}</script>'
+          if 'VOCAB_PHOTOS' not in s:
+              assert '</head>' in s
+              s=s.replace('</head>',inject+'</head>',1)
+          s=s.replace('版本 v2.5.0','版本 v2.5.4 · 識字相片：Wikimedia Commons（鳴謝見 photo-credits.json）')
+          open('index.html','w').write(s)
+          print('after',s.count('VOCAB_PHOTOS'),s.count('function vocabVisual'),s.count('vocab-photo'))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v2.5.4 修復識字相片介面注入" || echo nothing
+          git push
