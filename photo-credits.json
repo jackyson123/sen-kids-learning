@@ -4,7 +4,7 @@
   "summary": {
     "total_entries": 94,
     "unique_words": 84,
-    "photos_unique": 17,
+    "photos_unique": 19,
     "kept_icon": [
       "蘋果",
       "太陽",
@@ -28,7 +28,6 @@
       "獅子",
       "熊貓",
       "蝴蝶",
-      "眼睛",
       "鼻子",
       "嘴巴",
       "手",
@@ -58,7 +57,6 @@
       "雲",
       "雷",
       "新年",
-      "生日",
       "端午節",
       "復活節",
       "一",
@@ -201,6 +199,15 @@
       "commons_title": "File:Oryctolagus_cuniculus_Rcdo.jpg"
     },
     {
+      "word": "眼睛",
+      "file": "images/vocab/35-human-eye.webp",
+      "bytes": 21332,
+      "photographer": "che (Please credit as \"Petr Novák, Wikipedia\" in case you use this outside Wikimedia projects.)",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Eye_iris.jpg",
+      "commons_title": "File:Eye iris.jpg"
+    },
+    {
       "word": "彩虹",
       "file": "images/vocab/64-rainbow-sky.webp",
       "bytes": 31424,
@@ -217,6 +224,15 @@
       "licence": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:NativityChristmasLights2.jpg",
       "commons_title": "File:NativityChristmasLights2.jpg"
+    },
+    {
+      "word": "生日",
+      "file": "images/vocab/67-birthday-cake-candles.webp",
+      "bytes": 49366,
+      "photographer": "Fir0002 at the English Wikipedia project",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Birthday_cake.jpg",
+      "commons_title": "File:Birthday cake.jpg"
     },
     {
       "word": "中秋節",
