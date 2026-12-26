@@ -26,6 +26,6 @@
 
 呢個 app 用原生 WebView 載入網頁版（https://sen-kids-learning.vercel.app/），所以網頁版更新咗，app 入面即刻有新內容，唔使重新安裝。WebView 嘅 localStorage／IndexedDB 存喺 app 自己嘅沙盒，清 Chrome 緩存唔會影響。APK 由 GitHub Actions 自動 build（見 `.github/workflows/build-android.yml`），推 `android/` 嘅改動或者手動 Run workflow 都會出新 APK。
 
-## v2.5.4
+## v2.5.5
 
 - 識字活動轉用真實相片（Wikimedia Commons，鳴謝見根目錄 `photo-credits.json`）；建置 workflow 會將 `index.html`、`images/`、`data/` 複製入 `assets/www/`。

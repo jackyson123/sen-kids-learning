@@ -4,7 +4,7 @@
 
 - 識字活動轉用真實相片：共 94 個詞彙項目（85 個不重複生字），85 個生字改用 Wikimedia Commons 自由授權（CC0／CC BY／CC BY-SA）真實相片，存於 `images/vocab/`（WebP、闊度上限 600px、每張目標 <80KB），離線可用；保留圖示嘅抽象詞：無。
 - 相片鳴謝（攝影者、授權、來源連結）見 `photo-credits.json`；家長專區亦有鳴謝說明。
-- Android `versionName 2.5.4`／`versionCode 10`；建置時將 `index.html`、`images/`、`data/` 複製入 APK assets。
+- Android `versionName 2.5.4`／`versionCode 11`；建置時將 `index.html`、`images/`、`data/` 複製入 APK assets。
 
 
 免費、開源嘅兒童發展學習樂園，適合所有兒童及發展需要支援嘅小朋友，畀家長、老師同治療師免費使用。
@@ -15,7 +15,7 @@ Free and open-source child-development learning web app for all children, includ
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
-- 📱 Android app：去 [GitHub Releases v2.5.3](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.3) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
+- 📱 Android app：去 [GitHub Releases v2.5.3](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.5) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
