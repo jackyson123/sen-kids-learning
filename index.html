@@ -9504,3 +9504,4 @@ box.appendChild(h);box.appendChild(p);box.appendChild(dl);box.appendChild(skip);
 })();
 </script>
 </html>
+<script>/* v2.6.1 fix: 新活動 iframe 左上X關閉後主頁空白 */(function(){function panel(){return document.getElementById('gbx-panel');}function closePanel(){var p=panel();if(p)p.style.display='none';try{document.body.style.overflow='';document.documentElement.style.overflow='';}catch(e){}}function resetFrame(){var p=panel();if(!p)return;var f=p.querySelector('iframe');if(f)f.src='growth-buddy-extra.html?auto=1&v='+Date.now();}window.addEventListener('message',function(e){if(e&&e.data==='gbx-close')closePanel();});document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var p=panel();if(p&&p.contains(b)){if((b.textContent||'').indexOf('關閉')>-1)setTimeout(closePanel,0);return;}if((b.textContent||'').indexOf('新活動')>-1)resetFrame();},true);})();</script>
