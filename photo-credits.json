@@ -1,28 +1,12 @@
 {
   "version": "2.5.5",
-  "source": "Wikimedia Commons",
+  "source": "AI-generated illustrations",
+  "vocab_images_note": "識字生字卡通圖（images/vocab/，85張）為 AI 生成插圖，專為本 app 製作。v2.5.5 起取代 Wikimedia 真相，唔再標攝影者授權。",
   "summary": {
-    "total_entries": 94,
+    "total_entries": 0,
     "unique_words": 85,
-    "photos_unique": 85,
-    "kept_icon": [],
-    "categories": [
-      "基本詞彙",
-      "交通工具",
-      "食物",
-      "學校",
-      "動物",
-      "身體",
-      "顏色",
-      "家人",
-      "職業",
-      "天氣",
-      "節日",
-      "數字",
-      "水果蔬菜",
-      "交通工具二"
-    ]
+    "cartoon_images_unique": 85,
+    "kept_icon": []
   },
-  "photos": [],
-  "vocab_images_note": "識字生字卡通圖（images/vocab/，85張）為 AI 生成插圖，專為本 app 製作。v2.5.5 起取代 Wikimedia 真相，唔再標攝影者授權。"
+  "photos": []
 }
