@@ -1,4 +1,10 @@
-# Changelog  ## v2.6.3 — 2026-12-26  - 修家長區原生登入偵測（真手機回報）：v2.6.2 已有 AndroidGoogle bridge，但 `index.html` 舊邏輯見 WebView UA 就停用登入掣兼顯示「App內置瀏覽器唔支援Google登入」，冇檢查 bridge，令原生登入㩒唔到。現改為有 `AndroidGoogle.signIn` 先啟用原生登入、收起舊提示；WebView 但冇 bridge（舊 APK）先提示更新。 - `sen-firebase-sync.js` 加持續校正同版本標示：家長區顯示「版本 v2.6.3｜App 原生 Google 登入已啟用／網頁版／未偵測到原生登入」，方便核對係咪最新版。 - Android：versionName 2.6.3／versionCode 16，固定簽名可覆蓋更新。
+# Changelog
+
+## v2.6.3 — 2026-12-26
+
+- 修家長區原生登入偵測（真手機回報）：v2.6.2 已有 AndroidGoogle bridge，但 `index.html` 舊邏輯見 WebView UA 就停用登入掣兼顯示「App內置瀏覽器唔支援Google登入」，冇檢查 bridge，令原生登入㩒唔到。現改為有 `AndroidGoogle.signIn` 先啟用原生登入、收起舊提示；WebView 但冇 bridge（舊 APK）先提示更新。
+- `sen-firebase-sync.js` 加持續校正同版本標示：家長區顯示「版本 v2.6.3｜App 原生 Google 登入已啟用／網頁版／未偵測到原生登入」，方便核對係咪最新版。
+- Android：versionName 2.6.3／versionCode 16，固定簽名可覆蓋更新。
 
 
 
