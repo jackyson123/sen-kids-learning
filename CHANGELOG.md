@@ -1,5 +1,7 @@
 # Changelog
 
+
+
 ## v2.6.1 — 2026-12-26
 
 - 修 bug（真手機回報）：按「🌱新活動」再按左上 X 後出現空白頁。根因係新活動 iframe 入面嘅 X 只關閉自己 overlay，冇通知主頁收起全屏 iframe panel，主頁俾空白 panel 遮住。
@@ -25,3 +27,8 @@
 - 識字 85 生字全轉 AI 生成簡單卡通圖（images/vocab/，512x512 WebP，同名覆蓋真相），WebP 細檔載入更快。
 - photo-credits.json 移除舊 85 張真相攝影者授權條目；識字圖改標 AI 生成插圖，專為本 app 製作。
 - Android versionName 2.5.5、versionCode 11。
+## v2.6.2 — 2026-12-26
+
+- Android 原生 Google 登入：家長區喺 APK 入面㩒登入會開原生 Google 帳戶選擇器（play-services-auth），攞 idToken 交返網頁用 Firebase signInWithCredential，同步照舊；登出同步清原生 session；取消／失敗有中文提示，唔會卡死。網頁版照用 popup／redirect。
+- Firebase 加 Android 應用程式（com.jackyson.senkidslearning，固定簽名 SHA-1），google-services.json 入 android/app/。
+- Android：versionName 2.6.2／versionCode 15，固定簽名可覆蓋更新。唔登入照玩；真機登入待家長驗證。
