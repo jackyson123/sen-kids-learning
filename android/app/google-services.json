@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "688802814894",
+    "project_id": "growth-buddy-4bb06",
+    "storage_bucket": "growth-buddy-4bb06.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:688802814894:android:ebd16ae8dd92db6ad9063f",
+        "android_client_info": {
+          "package_name": "com.jackyson.senkidslearning"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "688802814894-3517rhr8lmrnn0ukpgab7ua53q8umqhp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jackyson.senkidslearning",
+            "certificate_hash": "c7c455bca8b0dbbaaebef76976416ab2844437f8"
+          }
+        },
+        {
+          "client_id": "688802814894-0cj1cecufhqi77d7ssppptgtctbe5hgm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJ5Dp47auCr9EaLf9z0a91plRwn7VYsy8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "688802814894-0cj1cecufhqi77d7ssppptgtctbe5hgm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
