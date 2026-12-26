@@ -44,7 +44,7 @@ jobs:
         run: gradle assembleRelease --no-daemon
       - name: Rename APK with version
         run: |
-          VER=$(grep versionName android/app/build.gradle | head -1 | cut -d'"' -f2)
+          VER=$(grep versionName android/app/build.gradle | tail -1 | cut -d'"' -f2)
           echo "VERSION=$VER" >> $GITHUB_ENV
           cp android/app/build/outputs/apk/release/app-release.apk "sen-kids-learning-v$VER.apk"
           ls -lh "sen-kids-learning-v$VER.apk"
