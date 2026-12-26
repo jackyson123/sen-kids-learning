@@ -1,0 +1,205 @@
+/*
+ * 《成長小夥伴》Firebase 同步模組（家長區 Google 登入同步進度）
+ *
+ * 合併方法（Garfield 跟進）：
+ * 1. 將 FIREBASE_CONFIG 嘅 placeholder 換成真正 project 設定。
+ * 2. 喺主程式載入後呼叫：
+ *      SenSync.init({
+ *        getLocal: () => loadProgress(),          // 回傳本機進度物件
+ *        setLocal: (p) => saveProgress(p),       // 寫返本機（localStorage）
+ *        onStatus: (text, user) => renderSyncUI(text, user)
+ *      });
+ * 3. 家長區按鈕：登入掣 onclick = SenSync.signIn，登出掣 onclick = SenSync.signOut，
+ *    進度每次變更後呼叫 SenSync.queueUpload()（防抖自動上傳）。
+ *
+ * 原則：
+ * - 唔登入照本機玩：Firebase 載入失敗／未設定 config 都唔影響本機功能。
+ * - 衝突唔靜默覆蓋較新進度：用 updatedAt 時間戳判斷，星星／分數類數字取大，
+ *   陣列取聯集，其他欄位以較新嗰邊為準；合併後兩邊都寫返合併結果。
+ * - Firestore 只存取 /users/{uid} 自己一份文件（規則已由 Garfield 設定）。
+ * - 唔上載小朋友相片、錄音、真名、學校；只同步進度物件本身。
+ */
+(function (global) {
+  "use strict";
+
+  // TODO(Garfield 合併時填返真正設定，唔好將真 config 寫入公開 repo 以外嘅地方)
+  var FIREBASE_CONFIG = {
+    apiKey: "PLACEHOLDER_API_KEY",
+    authDomain: "PLACEHOLDER_PROJECT.firebaseapp.com",
+    projectId: "PLACEHOLDER_PROJECT",
+    storageBucket: "PLACEHOLDER_PROJECT.appspot.com",
+    messagingSenderId: "PLACEHOLDER_SENDER_ID",
+    appId: "PLACEHOLDER_APP_ID"
+  };
+  var SDK_VERSION = "10.14.1";
+  var CDN = "https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/";
+
+  var opts = null;
+  var fb = null;          // {auth, db, mod}
+  var user = null;
+  var uploadTimer = null;
+  var lastSyncAt = 0;
+
+  function status(text) {
+    if (opts && typeof opts.onStatus === "function") opts.onStatus(text, user);
+  }
+  function isPlaceholder() {
+    return !FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.indexOf("PLACEHOLDER") === 0;
+  }
+  function isWebView() {
+    var ua = (global.navigator && global.navigator.userAgent) || "";
+    // Android WebView 常見標記；APK 內嵌 WebView 嘅 Google 登入通常被 Google 封鎖
+    return /; wv\)/.test(ua) || (/Android/.test(ua) && /Version\/[\d.]+/.test(ua) && !/Chrome\/[\d.]+ Mobile/.test(ua));
+  }
+
+  /* ---------- 合併邏輯（可獨立測試） ---------- */
+  var MAX_KEYS = /(^|_)(stars?|score|best|count|total|level|xp|coins?)$/i;
+  function isPlainObject(v) { return v && typeof v === "object" && !Array.isArray(v); }
+  function mergeProgress(local, remote) {
+    local = isPlainObject(local) ? local : {};
+    remote = isPlainObject(remote) ? remote : {};
+    var localAt = +local.updatedAt || 0;
+    var remoteAt = +remote.updatedAt || 0;
+    var newer = remoteAt > localAt ? remote : local;
+    var older = remoteAt > localAt ? local : remote;
+    var out = {};
+    var keys = {};
+    Object.keys(local).forEach(function (k) { keys[k] = 1; });
+    Object.keys(remote).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      if (k === "updatedAt") return;
+      var a = local[k], b = remote[k];
+      if (a === undefined) { out[k] = b; return; }
+      if (b === undefined) { out[k] = a; return; }
+      if (typeof a === "number" && typeof b === "number" && MAX_KEYS.test(k)) {
+        out[k] = Math.max(a, b); return;               // 星星／分數取大，唔倒退
+      }
+      if (Array.isArray(a) && Array.isArray(b)) {
+        var seen = {}, merged = [];
+        a.concat(b).forEach(function (v) {
+          var key = typeof v === "object" ? JSON.stringify(v) : String(v);
+          if (!seen[key]) { seen[key] = 1; merged.push(v); }
+        });
+        out[k] = merged; return;                        // 已完成清單取聯集
+      }
+      if (isPlainObject(a) && isPlainObject(b)) {
+        // 子物件：俾佢哋自己嘅 updatedAt（冇就跟上層新舊）再合併
+        var sub = mergeProgress(
+          Object.assign({}, a, { updatedAt: a.updatedAt || localAt }),
+          Object.assign({}, b, { updatedAt: b.updatedAt || remoteAt })
+        );
+        delete sub.updatedAt;
+        out[k] = sub; return;
+      }
+      out[k] = newer[k] !== undefined ? newer[k] : older[k]; // 其他欄位較新者勝
+    });
+    out.updatedAt = Math.max(localAt, remoteAt, Date.now());
+    return out;
+  }
+
+  /* ---------- Firebase 載入（失敗唔影響本機） ---------- */
+  function loadSdk() {
+    if (fb) return Promise.resolve(fb);
+    if (isPlaceholder()) return Promise.reject(new Error("config-placeholder"));
+    return Promise.all([
+      import(CDN + "firebase-app.js"),
+      import(CDN + "firebase-auth.js"),
+      import(CDN + "firebase-firestore.js")
+    ]).then(function (mods) {
+      var app = mods[0].initializeApp(FIREBASE_CONFIG);
+      fb = { auth: mods[1].getAuth(app), db: mods[2].getFirestore(app), authMod: mods[1], fsMod: mods[2] };
+      return fb;
+    });
+  }
+
+  function docRef() {
+    return fb.fsMod.doc(fb.db, "users", user.uid);
+  }
+
+  function downloadAndMerge() {
+    if (!user || !fb) return Promise.resolve();
+    status("同步緊…");
+    return fb.fsMod.getDoc(docRef()).then(function (snap) {
+      var remote = snap.exists() ? (snap.data().progress || {}) : {};
+      var local = (opts.getLocal && opts.getLocal()) || {};
+      var merged = mergeProgress(local, remote);
+      if (opts.setLocal) opts.setLocal(merged);
+      return fb.fsMod.setDoc(docRef(), { progress: merged, updatedAt: merged.updatedAt }, { merge: true });
+    }).then(function () {
+      lastSyncAt = Date.now();
+      status("已同步 ✓ " + new Date(lastSyncAt).toLocaleTimeString("zh-HK"));
+    }).catch(function (e) {
+      status("同步失敗，進度保留喺本機（" + (e && e.code ? e.code : "網絡問題") + "）");
+    });
+  }
+
+  function queueUpload() {
+    if (!user || !fb) return;               // 未登入：只存本機，唔做任何嘢
+    clearTimeout(uploadTimer);
+    uploadTimer = setTimeout(function () {
+      var local = (opts.getLocal && opts.getLocal()) || {};
+      if (!local.updatedAt) local.updatedAt = Date.now();
+      status("上傳緊…");
+      fb.fsMod.setDoc(docRef(), { progress: local, updatedAt: local.updatedAt }, { merge: true })
+        .then(function () { lastSyncAt = Date.now(); status("已同步 ✓ " + new Date(lastSyncAt).toLocaleTimeString("zh-HK")); })
+        .catch(function () { status("上傳失敗，進度保留喺本機，稍後再試"); });
+    }, 1500);
+  }
+
+  function signIn() {
+    if (isPlaceholder()) { status("同步未設定完成，暫時只存本機"); return Promise.resolve(false); }
+    if (isWebView()) {
+      // APK WebView 限制：Google 封鎖 WebView 內 OAuth，popup／redirect 都唔可靠。
+      // 做法：提示家長用外部瀏覽器開網頁版登入同步；APK 本機進度唔受影響。
+      // 若日後要 APK 內登入，要用原生 Google Sign-In 插件攞 idToken 再 signInWithCredential，
+      // 唔可以靠 WebView 入面嘅網頁登入流程。
+      status("App 入面唔可以直接用 Google 登入，請用瀏覽器開網頁版登入同步；本機進度照常保存");
+      return Promise.resolve(false);
+    }
+    return loadSdk().then(function () {
+      var provider = new fb.authMod.GoogleAuthProvider();
+      return fb.authMod.signInWithPopup(fb.auth, provider).catch(function (e) {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" ||
+                  e.code === "auth/operation-not-supported-in-this-environment")) {
+          return fb.authMod.signInWithRedirect(fb.auth, provider); // 手機瀏覽器後備
+        }
+        throw e;
+      });
+    }).then(function () { return true; }).catch(function (e) {
+      status("登入未完成，進度保留喺本機（" + (e && e.code ? e.code : "請再試") + "）");
+      return false;
+    });
+  }
+
+  function signOut() {
+    if (!fb) { user = null; status("未登入，進度只存本機"); return Promise.resolve(); }
+    return fb.authMod.signOut(fb.auth).then(function () {
+      user = null; status("已登出，進度保留喺本機");
+    });
+  }
+
+  function init(options) {
+    opts = options || {};
+    if (isPlaceholder()) { status("未登入，進度只存本機"); return; }
+    loadSdk().then(function () {
+      return fb.authMod.getRedirectResult(fb.auth).catch(function () { return null; });
+    }).then(function () {
+      fb.authMod.onAuthStateChanged(fb.auth, function (u) {
+        user = u;
+        if (u) { status("已登入：" + (u.email || "家長帳戶")); downloadAndMerge(); }
+        else status("未登入，進度只存本機");
+      });
+    }).catch(function () {
+      status("同步服務載入唔到，進度只存本機");  // 離線／CDN 失敗都照玩
+    });
+  }
+
+  var api = {
+    init: init, signIn: signIn, signOut: signOut,
+    queueUpload: queueUpload, mergeProgress: mergeProgress,
+    isWebView: isWebView,
+    _setConfigForTest: function (cfg) { FIREBASE_CONFIG = cfg; }
+  };
+  global.SenSync = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
