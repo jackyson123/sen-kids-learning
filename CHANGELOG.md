@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.6.0 — 2026-12-26
+
+- 《成長夥伴地圖》第一期合併：新增 `icons.js`、`growth-map.js`、`passport.js`、`pain-helper.js`、`growth-map.css`、`growth-phase1-ui.js`，接入 `index.html` 主頁／家長區大掣入口（手機 safe-area）。
+- 成長地圖：今日3步路線（熱身→家長重點9類揀最多3→收尾，同日固定、可換同類唔扣分）、低刺激模式、統一完成／星星記錄、舊星遷移（sen-xuexi-v3、sen-xuexi-tools-v1、growth-buddy-extra-v1、sen-bedtime；備份 growthMap.backup.v1、唔刪舊、冪等）、7/28日趨勢。
+- 學習護照：6欄（鍾意／強項／表達／唔舒服／點幫我／目標）、A4一頁列印、粵／普／英三語、本機儲存（passport.v1），唔預填示範名。
+- 唔舒服邊度痛：3步大掣（邊度痛→幾痛→想要咩）＋練習＋摘要卡，預設零寫入、唔儲存；圖示 inline SVG 白底粗線卡通風，唔用真相。
+- 唔使登入照玩，舊進度保留。Android：versionName 2.6.0／versionCode 13，固定簽名可覆蓋更新；workflow 將新檔複製入 APK assets。
+
 ## v2.5.6 — 2026-12-26
 
 - Firebase 同步：新增 `sen-firebase-sync.js`（growth-buddy-4bb06），家長專區加「Google 登入同步進度」掣、登出同同步狀態；唔登入照本機玩，登入後進度（sen-xuexi-v3、sen-xuexi-tools-v1、growth-buddy-extra-v1、sen-bedtime；家長 PIN 唔上傳）自動合併同步，變更自動 queueUpload。
