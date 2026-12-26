@@ -1,5 +1,10 @@
 # 成長小夥伴｜兒童發展學習樂園
 
+## v2.6.1（2026-12-26）
+
+- 修 bug：按「🌱新活動」再按左上 X 出現空白頁（iframe X 冇通知主頁收起全屏 panel）。左上 X 同右上「✕關閉」都正確返主頁，重複開關新活動唔空白。
+- Android：`versionName 2.6.1`／`versionCode 14`，固定簽名可覆蓋更新；`growth-buddy-extra.html` 補入 APK assets。
+
 ## v2.6.0（2026-12-26）
 
 - 《成長夥伴地圖》第一期：今日3步成長地圖（熱身→家長重點9類揀最多3→收尾，同日固定、可換同類唔扣分）、低刺激模式、統一完成／星星記錄連舊星遷移（sen-xuexi-v3、sen-xuexi-tools-v1、growth-buddy-extra-v1、sen-bedtime；備份唔刪舊、冪等）、7/28日趨勢。
@@ -34,7 +39,7 @@ Free and open-source child-development learning web app for all children, includ
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
-- 📱 Android app：去 [GitHub Releases v2.6.0](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.6.0) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
+- 📱 Android app：去 [GitHub Releases v2.6.1](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.6.1) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
