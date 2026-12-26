@@ -1,4 +1,4 @@
-name: Release APK v2.5.0
+name: Release APK v2.6.1
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ jobs:
         with:
           name: sen-kids-learning-apk
           path: artifact
-          run-id: 51289214895
+          run-id: 51903267828
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Create GitHub Release with APK
         env:
@@ -24,6 +24,6 @@ jobs:
         run: |
           ls -lh artifact/
           cat > notes.md <<'EOF'
-          改名成長小夥伴兒童發展學習樂園；新增10樣活動（認錢、睇鐘搭車、身體界線安全、天氣著衫、排隊輪流、聲音大小、屋企地圖、心情天氣報告、手指操、家長5分鐘親子任務）；APK live-loading網頁版，裝新版覆蓋舊版保留星星進度。
+          修 bug：按「🌱新活動」再按左上 X 出現空白頁。根因係 iframe 內 X 只關自己 overlay、冇通知主頁收起全屏 panel。v2.6.1 左上 X 同右上「✕關閉」都正確返主頁，重複開關唔空白；growth-buddy-extra.html 補入 APK assets。versionName 2.6.1／versionCode 14，固定簽名可覆蓋更新。，裝新版覆蓋舊版保留星星進度。
           EOF
-          gh release create v2.5.0 artifact/sen-kids-learning-v2.5.0.apk --repo jackyson123/sen-kids-learning --title "成長小夥伴 v2.5.0（2026-12-23）" --notes-file notes.md
+          gh release create v2.6.1 artifact/sen-kids-learning-v2.6.1.apk --repo jackyson123/sen-kids-learning --title "成長小夥伴 v2.6.1（2026-12-23）" --notes-file notes.md
