@@ -217,7 +217,7 @@
     var b = hasBridge(), w = inWebView();
     var btn = document.getElementById("syncLoginBtn");
     var hint = document.getElementById("syncWebviewHint");
-    var card = document.getElementById("syncCard");
+    var card = document.getElementById("syncSec");
     var badge = document.getElementById("senVersionBadge");
     if (card && !badge) { badge = document.createElement("p"); badge.id = "senVersionBadge"; badge.style.cssText = "font-size:.85em;opacity:.75;margin:.4em 0"; card.appendChild(badge); }
     if (badge) {
