@@ -8,7 +8,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ['android/**', '.github/workflows/build-android.yml']
+    paths: ['android/**', 'index.html', 'sen-firebase-sync.js', 'images/**', 'data/**', '.github/workflows/build-android.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Copy web assets into APK (incl. sen-firebase-sync.js)
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html sen-firebase-sync.js android/app/src/main/assets/
+          test -f android/app/src/main/assets/sen-firebase-sync.js
+          ls -lh android/app/src/main/assets/
       - name: Build release APK (fixed signing)
         working-directory: android
         env:
