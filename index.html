@@ -2330,9 +2330,10 @@
           <p>畀家長睇嘅部分：點用、用嚟練咩、同埋小朋友嘅進度。</p>
         </div>
 
-        <section class="p-sec" aria-labelledby="pStatsTitle">
+        <section class="sync-sec" id="syncSec" aria-labelledby="syncTitle" style="background:var(--card,#fff);border-radius:20px;padding:20px;margin:16px 0;text-align:center"><h2 id="syncTitle">☁️ Google 登入同步進度</h2><p class="p-sub">唔登入照常本機玩，進度存喺呢部裝置。登入後，進度會同步到家長 Google 帳戶，換裝置都拎得返。</p><p id="syncStatus" role="status" aria-live="polite">同步狀態：未登入（本機模式）</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="ghost-btn" type="button" id="syncLoginBtn">Google 登入同步進度</button><button class="ghost-btn" type="button" id="syncLogoutBtn" hidden>登出</button></div><p class="p-sub" id="syncWebviewHint" hidden>📱 App 內置瀏覽器唔支援 Google 登入。請用瀏覽器開網頁版（sen-kids-learning.vercel.app）登入同步；App 入面唔登入照玩。</p></section>
+<section class="p-sec" aria-labelledby="pStatsTitle">
           <h2 id="pStatsTitle">學習進度</h2>
-          <p class="p-sub">小朋友玩咗啲咩、得到幾多粒星星，一眼睇晒。進度會自動保存喺呢部裝置嘅瀏覽器入面（本地儲存），閂咗頁面再開返都仲喺度；唔使開帳戶，資料唔會上傳去任何地方。</p>
+          <p class="p-sub">小朋友玩咗啲咩、得到幾多粒星星，一眼睇晒。進度會自動保存喺呢部裝置嘅瀏覽器入面（本地儲存），閂咗頁面再開返都仲喺度；唔登入照本機玩；家長可選擇 Google 登入同步進度。</p>
           <div class="stat-card" id="statCard"></div>
           <div style="text-align:center;margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
             <button class="ghost-btn" type="button" data-goto="report">匯出進度報告</button>
@@ -2427,7 +2428,7 @@
           </div>
           <div class="tool-zone">
             <h3 id="versionTitle">版本、推廣同數據</h3>
-            <p class="ver-line">而家版本：<b>v2.5.0</b>（2026 年 12 月更新）</p>
+            <p class="ver-line">而家版本：<b>v2.5.6</b>（2026 年 12 月更新）</p>
             <ul class="tool-steps">
               <li><b>六樣新工具</b> — 溝通板、情緒溫度計、視覺行事曆、打印閃卡、家校溝通手冊、睡眠飲食記錄。</li>
               <li><b>更多教材包</b> — 新增數字篇、水果蔬菜篇、交通工具篇，合共十三套教材。</li>
@@ -9465,4 +9466,41 @@ box.appendChild(h);box.appendChild(p);box.appendChild(dl);box.appendChild(skip);
 </script>
 </body>
 <style>body{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(32px,env(safe-area-inset-bottom))}</style><button id="gbx-open" style="position:fixed;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:9998;font-size:20px;padding:14px 20px;border-radius:999px;border:0;background:#2e7d32;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)">🌱 新活動</button><div id="gbx-panel" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff"><button id="gbx-close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2;font-size:18px;padding:10px 16px;border-radius:999px;border:0;background:#eee">✕ 關閉</button><iframe src="growth-buddy-extra.html?auto=1" title="新活動" style="width:100%;height:100%;border:0"></iframe></div><script>document.getElementById('gbx-open').onclick=function(){document.getElementById('gbx-panel').style.display='block'};document.getElementById('gbx-close').onclick=function(){document.getElementById('gbx-panel').style.display='none'};</script></body>
+<script src="sen-firebase-sync.js"></script>
+<script>
+/* v2.5.6 Firebase 同步：唔登入照本機玩；登入先同步。PIN 唔上傳。 */
+(function(){
+  var SYNC_KEYS=['sen-xuexi-v3','sen-xuexi-tools-v1','growth-buddy-extra-v1','sen-bedtime'];
+  var statusEl=document.getElementById('syncStatus');
+  var loginBtn=document.getElementById('syncLoginBtn');
+  var logoutBtn=document.getElementById('syncLogoutBtn');
+  var hint=document.getElementById('syncWebviewHint');
+  if(!window.SenSync){ if(statusEl)statusEl.textContent='同步狀態：同步模組載入唔到（本機模式照玩）'; return; }
+  var origSet=Storage.prototype.setItem;
+  function getLocal(){
+    var out={};
+    SYNC_KEYS.forEach(function(k){ var raw=null; try{raw=localStorage.getItem(k);}catch(e){} if(raw==null)return; try{out[k]=JSON.parse(raw);}catch(e){out[k]=raw;} });
+    return {storage:out};
+  }
+  function setLocal(data){
+    var s=(data&&data.storage)||{}; var changed=false;
+    SYNC_KEYS.forEach(function(k){ if(!(k in s))return; var val=(typeof s[k]==='string')?s[k]:JSON.stringify(s[k]); try{ if(localStorage.getItem(k)!==val){ origSet.call(localStorage,k,val); changed=true; } }catch(e){} });
+    if(changed){ var last=0; try{last=+sessionStorage.getItem('sen-sync-reloaded')||0;}catch(e){} if(Date.now()-last>10000){ try{sessionStorage.setItem('sen-sync-reloaded',String(Date.now()));}catch(e){} setTimeout(function(){location.reload();},1500); } }
+  }
+  Storage.prototype.setItem=function(k,v){ origSet.apply(this,arguments); if(SYNC_KEYS.indexOf(k)>=0){ try{SenSync.queueUpload();}catch(e){} } };
+  var inWebView=false;
+  try{ inWebView=!!(SenSync.isWebView&&SenSync.isWebView()); }catch(e){}
+  if(!inWebView) inWebView=/; wv\)|WebView/i.test(navigator.userAgent||'');
+  if(inWebView){ if(hint)hint.hidden=false; if(loginBtn)loginBtn.disabled=true; if(statusEl)statusEl.textContent='同步狀態：App 內唔登入照玩；請用瀏覽器網頁版登入同步'; }
+  if(loginBtn)loginBtn.addEventListener('click',function(){ SenSync.signIn(); });
+  if(logoutBtn)logoutBtn.addEventListener('click',function(){ SenSync.signOut(); });
+  try{
+    SenSync.init({getLocal:getLocal,setLocal:setLocal,onStatus:function(text,user){
+      if(statusEl&&!inWebView)statusEl.textContent='同步狀態：'+text;
+      if(loginBtn)loginBtn.hidden=!!user;
+      if(logoutBtn)logoutBtn.hidden=!user;
+    }});
+  }catch(e){ if(statusEl)statusEl.textContent='同步狀態：同步暫時用唔到（本機模式照玩）'; }
+})();
+</script>
 </html>

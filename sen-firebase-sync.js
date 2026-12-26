@@ -22,14 +22,14 @@
 (function (global) {
   "use strict";
 
-  // TODO(Garfield 合併時填返真正設定，唔好將真 config 寫入公開 repo 以外嘅地方)
+  // v2.5.6 已填真設定；(Garfield 合併時填返真正設定，唔好將真 config 寫入公開 repo 以外嘅地方)
   var FIREBASE_CONFIG = {
-    apiKey: "PLACEHOLDER_API_KEY",
-    authDomain: "PLACEHOLDER_PROJECT.firebaseapp.com",
-    projectId: "PLACEHOLDER_PROJECT",
-    storageBucket: "PLACEHOLDER_PROJECT.appspot.com",
-    messagingSenderId: "PLACEHOLDER_SENDER_ID",
-    appId: "PLACEHOLDER_APP_ID"
+    apiKey: "AIzaSyB9lyBUg9wjIJbVsAG81k-Tcuii6UwLSz0",
+    authDomain: "growth-buddy-4bb06.firebaseapp.com",
+    projectId: "growth-buddy-4bb06",
+    storageBucket: "growth-buddy-4bb06.firebasestorage.app",
+    messagingSenderId: "688802814894",
+    appId: "1:688802814894:web:969829659d7772e3d9063f"
   };
   var SDK_VERSION = "10.14.1";
   var CDN = "https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/";

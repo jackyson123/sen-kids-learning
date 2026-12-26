@@ -17,9 +17,9 @@ android {
         // versionCode 5：加入原生語音橋 AndroidTts（讀卡用系統語音，搵唔到廣東話聲用普通話聲頂住）。
         // versionCode 6：改名成長小夥伴 v2.5.0，18 個活動 + 10 個🌱新活動。
         // versionCode 8：v2.5.2 改用固定 release 簽名（android/release.p12），之後可直接覆蓋更新。
-        // versionCode 11：v2.5.3 加入 app 內更新通知（AndroidApp 橋）。
-        versionCode 11
-        versionName "2.5.5"
+        // versionCode 12：v2.5.3 加入 app 內更新通知（AndroidApp 橋）。
+        versionCode 12
+        versionName "2.5.6" // v2.5.6 Firebase Google 登入同步（versionCode 12）
     }
 
     signingConfigs {
