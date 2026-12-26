@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.6.1 — 2026-12-26
+
+- 修 bug（真手機回報）：按「🌱新活動」再按左上 X 後出現空白頁。根因係新活動 iframe 入面嘅 X 只關閉自己 overlay，冇通知主頁收起全屏 iframe panel，主頁俾空白 panel 遮住。
+- 修復：`growth-buddy-extra.html` 左上 X 關閉時 `postMessage('gbx-close')` 通知主頁；`index.html` 收到後隱藏 `gbx-panel` 並還原 scroll，右上「✕關閉」同左上 X 兩個路徑都返主頁；每次重開新活動重置 iframe（`?auto=1`），重複開關唔會空白。
+- Android：versionName 2.6.1／versionCode 14，固定簽名可覆蓋更新；workflow 補返將 `growth-buddy-extra.html` 複製入 APK assets（之前漏咗）。
+
 ## v2.6.0 — 2026-12-26
 
 - 《成長夥伴地圖》第一期合併：新增 `icons.js`、`growth-map.js`、`passport.js`、`pain-helper.js`、`growth-map.css`、`growth-phase1-ui.js`，接入 `index.html` 主頁／家長區大掣入口（手機 safe-area）。
