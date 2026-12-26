@@ -1,0 +1,89 @@
+name: Temp v2.5.5 cartoon vocab
+on:
+  push:
+    paths: ['.github/workflows/temp-v255.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v2.5.5
+        run: |
+          python3 - <<'PY'
+          import zipfile, json, re, os, pathlib
+          z=zipfile.ZipFile('vocab-cartoon-v255.zip')
+          names=[n for n in z.namelist() if n.endswith('.webp')]
+          print('zip webp',len(names),names[:3])
+          assert len(names)==85, names
+          assert all(n.startswith('images/vocab/') for n in names)
+          existing=sorted(os.listdir('images/vocab'))
+          print('existing',len(existing),existing[:3])
+          assert sorted(os.path.basename(n) for n in names)==sorted(existing), (set(os.path.basename(n) for n in names)^set(existing))
+          z.extractall('.')
+          for n in names:
+              data=open(n,'rb').read(16)
+              assert data[:4]==b'RIFF' and data[8:12]==b'WEBP', n
+          print('webp verified 85')
+          # photo-credits.json
+          p=pathlib.Path('photo-credits.json'); d=json.loads(p.read_text())
+          print('credits type',type(d), list(d)[:10] if isinstance(d,dict) else len(d))
+          def clean(x):
+              if isinstance(x,list):
+                  return [clean(i) for i in x if 'images/vocab/' not in json.dumps(i,ensure_ascii=False)]
+              if isinstance(x,dict):
+                  return {k:clean(v) for k,v in x.items() if 'images/vocab/' not in k}
+              return x
+          d=clean(d)
+          note='識字生字卡通圖（images/vocab/，85張）為 AI 生成插圖，專為本 app 製作。v2.5.5 起取代 Wikimedia 真相，唔再標攝影者授權。'
+          if isinstance(d,dict):
+              for k in list(d):
+                  if 'version' in k.lower(): d[k]='2.5.5'
+              d['vocab_images_note']=note
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          print('credits after', json.dumps(d,ensure_ascii=False)[:500])
+          def edit(path, pairs):
+              t=pathlib.Path(path).read_text(); orig=t
+              for a,b in pairs: t=t.replace(a,b)
+              pathlib.Path(path).write_text(t); print(path,'changed',t!=orig)
+          # README
+          t=pathlib.Path('README.md').read_text()
+          t=t.replace('目前版本：v2.5.4','目前版本：v2.5.5')
+          t=t.replace('releases/tag/v2.5.3','releases/tag/v2.5.5').replace('（v2.5.3）','（v2.5.5）')
+          t=t.replace('versionCode 10','versionCode 11')
+          t=t.replace('85 個生字配真實相片','85 個生字配 AI 生成簡單卡通圖（純白底、單一物件、粗線條）')
+          t=re.sub(r'識字卡 85 張生字圖[^\n]*','識字生字卡通圖（images/vocab/，85張）為 AI 生成插圖，專為本 app 製作。',t)
+          t=re.sub(r'識字卡生字圖（images/vocab/[^\n]*','識字生字卡通圖（images/vocab/，85張）為 AI 生成插圖，專為本 app 製作。',t)
+          if '## 🆕 v2.5.5 更新' not in t:
+              t=t.replace('## 🆕 v2.5.4 更新','## 🆕 v2.5.5 更新\n\n- 🎨 **識字 85 生字全轉簡單卡通圖**：換走真相，AI 生成插圖（純白底、單一物件、粗線條），WebP 細檔載入更快。\n\n## 🆕 v2.5.4 更新',1)
+          pathlib.Path('README.md').write_text(t)
+          # Android
+          g=pathlib.Path('android/app/build.gradle'); t=g.read_text(); print('gradle before',[l for l in t.splitlines() if 'version' in l.lower()])
+          t=re.sub(r'versionCode\s+10\b','versionCode 11',t); t=t.replace('versionName "2.5.4"','versionName "2.5.5"').replace("versionName '2.5.4'","versionName '2.5.5'")
+          assert 'versionCode 11' in t and '2.5.5' in t, t
+          g.write_text(t)
+          if pathlib.Path('android/README.md').exists():
+              edit('android/README.md',[('v2.5.4','v2.5.5'),('versionCode 10','versionCode 11')])
+          # index.html diagnostics + version/credits
+          t=pathlib.Path('index.html').read_text()
+          for i,l in enumerate(t.splitlines(),1):
+              if re.search(r'2\.5\.|photo-credits|serviceWorker|CACHE|cacheName|相片鳴謝|圖片來源',l): print('index',i,l[:300])
+          t=t.replace('2.5.4','2.5.5')
+          pathlib.Path('index.html').write_text(t)
+          # CHANGELOG
+          cl=pathlib.Path('CHANGELOG.md')
+          entry='# Changelog\n\n## v2.5.5 — 2026-12-26\n\n- 識字 85 生字全轉 AI 生成簡單卡通圖（images/vocab/，512x512 WebP，同名覆蓋真相），WebP 細檔載入更快。\n- photo-credits.json 移除舊 85 張真相攝影者授權條目；識字圖改標 AI 生成插圖，專為本 app 製作。\n- Android versionName 2.5.5、versionCode 11。\n'
+          if cl.exists():
+              old=cl.read_text(); cl.write_text(entry+'\n'+old if 'v2.5.5' not in old else old)
+          else: cl.write_text(entry)
+          PY
+          grep -rn "2.5.5\|versionCode" README.md android/app/build.gradle photo-credits.json CHANGELOG.md | head -40
+          ls images/vocab/*.webp | wc -l; du -sh images/vocab
+          rm vocab-cartoon-v255.zip .github/workflows/temp-v255.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A; git status --short; git diff --cached --stat | tail -20
+          git commit -m "v2.5.5: 識字85生字轉AI卡通圖，更新credits同版本"
+          git push
