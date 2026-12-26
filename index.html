@@ -9496,7 +9496,7 @@ box.appendChild(h);box.appendChild(p);box.appendChild(dl);box.appendChild(skip);
   if(logoutBtn)logoutBtn.addEventListener('click',function(){ SenSync.signOut(); });
   try{
     SenSync.init({getLocal:getLocal,setLocal:setLocal,onStatus:function(text,user){
-      if(statusEl&&!inWebView)statusEl.textContent='同步狀態：'+text;
+      if(statusEl)statusEl.textContent='同步狀態：'+text;
       if(loginBtn)loginBtn.hidden=!!user;
       if(logoutBtn)logoutBtn.hidden=!user;
     }});
