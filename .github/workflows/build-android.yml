@@ -1,14 +1,10 @@
 name: Build Android APK
 
-# 每次 push 到 main、改咗 android/ 入面嘅檔案（或者 workflow 檔本身），就自動 build 一個固定簽名嘅 release APK
-# （簽名用 android/release.p12，密碼由 Actions secret KEYSTORE_PASSWORD 提供，唔會寫入 repo）。
-# 出嚟嘅 APK 檔案名係 sen-kids-learning-v<版本>.apk（例如 v2.5.2）。
-# Build 成功之後，順便將個 APK 上載去同版本嘅 GitHub Release（例如 v2.5.2），
-# 等家長喺 release 頁直接下載；呢步失敗唔會影響 build 本身。
+# v2.6.2 native Google sign-in; fixed signature android/release.p12, password via Actions secret.
 on:
   push:
     branches: [main]
-    paths: ['android/**', 'index.html', 'growth-buddy-extra.html', 'sen-firebase-sync.js', 'icons.js', 'growth-map.js', 'passport.js', 'pain-helper.js', 'growth-phase1-ui.js', 'growth-map.css', 'images/**', 'data/**', '.github/workflows/build-android.yml']
+    paths: ['android/**', 'index.html', 'growth-buddy-extra.html', 'sen-firebase-sync.js', 'icons.js', 'growth-map.js', 'passport.js', 'pain-helper.js', 'sw.js', '.github/workflows/build-android.yml']
   workflow_dispatch:
 
 permissions:
@@ -20,52 +16,49 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Copy web assets into APK (incl. sen-firebase-sync.js)
-        run: |
-          mkdir -p android/app/src/main/assets
-          cp index.html growth-buddy-extra.html sen-firebase-sync.js icons.js growth-map.js passport.js pain-helper.js growth-phase1-ui.js growth-map.css android/app/src/main/assets/
-          test -f android/app/src/main/assets/sen-firebase-sync.js
-          test -f android/app/src/main/assets/icons.js
-          test -f android/app/src/main/assets/growth-map.js
-          test -f android/app/src/main/assets/passport.js
-          test -f android/app/src/main/assets/pain-helper.js
-          test -f android/app/src/main/assets/growth-phase1-ui.js
-          test -f android/app/src/main/assets/growth-map.css
-          ls -lh android/app/src/main/assets/
-      - name: Build release APK (fixed signing)
-        working-directory: android
+      - name: Print signing certificate fingerprints (public)
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace
-
-      - name: Rename APK
+          keytool -list -v -keystore android/release.p12 -storetype PKCS12 -alias growthbuddy -storepass "$KEYSTORE_PASSWORD" | grep -E 'SHA1:|SHA256:'
+      - name: Copy web assets into APK
         run: |
-          VERSION=$(grep -o 'versionName "[^"]*"' android/app/build.gradle | head -1 | sed 's/versionName "//; s/"//')
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk "dist/sen-kids-learning-v${VERSION}.apk"
-          ls -lh dist/
-
+          mkdir -p android/app/src/main/assets
+          cp index.html growth-buddy-extra.html sen-firebase-sync.js icons.js growth-map.js passport.js pain-helper.js sw.js android/app/src/main/assets/
+          test -f android/app/src/main/assets/sen-firebase-sync.js
+          test -f android/app/src/main/assets/icons.js
+          test -f android/app/src/main/assets/growth-map.js
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build release APK (fixed signature)
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+      - name: Rename APK with version
+        run: |
+          VER=$(grep -oP "versionName\\s+'\\K[^']+" android/app/build.gradle)
+          echo "VERSION=$VER" >> $GITHUB_ENV
+          cp android/app/build/outputs/apk/release/app-release.apk "sen-kids-learning-v$VER.apk"
+          ls -lh "sen-kids-learning-v$VER.apk"
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sen-kids-learning-v${{ env.VERSION }}
-          path: dist/sen-kids-learning-v${{ env.VERSION }}.apk
-
-      # 如果同版本嘅 Release 已經存在（例如 v2.5.2），就將 APK 附上去畀家長下載。
-      # 未有 Release 嗰陣呢步會失敗，但唔會令成個 build 失敗（continue-on-error）。
-      - name: Attach APK to GitHub Release (if it exists)
+          name: sen-kids-learning-apk
+          path: sen-kids-learning-v*.apk
+      - name: Create release if needed and attach APK
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload "v${VERSION}" "dist/sen-kids-learning-v${VERSION}.apk" --clobber
+          gh release view "v$VERSION" >/dev/null 2>&1 || gh release create "v$VERSION" --title "sen-kids-learning v$VERSION" --notes "Native Google sign-in in Android app; sync as before; playable without sign-in. Real-device sign-in pending parent verification." --target "$GITHUB_SHA"
+          gh release upload "v$VERSION" "sen-kids-learning-v$VERSION.apk" --clobber
