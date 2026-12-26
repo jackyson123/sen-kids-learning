@@ -109,3 +109,8 @@ Contributions are welcome — new words, stories, activities and suggestions via
 ## 授權 / License
 
 MIT License — 免費使用、修改同分享。
+
+## v2.6.2（2026-12-26）
+
+- Android 原生 Google 登入：家長區喺 APK 入面㩒「Google 登入同步進度」會開原生 Google 帳戶選擇器，登入後同步照舊；登出同步清原生 session；取消／失敗有中文提示。網頁版照用 popup／redirect。唔登入照玩。
+- Android：`versionName 2.6.2`／`versionCode 15`，固定簽名可覆蓋更新；Firebase Android 應用程式 `com.jackyson.senkidslearning`，`google-services.json` 喺 `android/app/`。真機登入待家長驗證。
