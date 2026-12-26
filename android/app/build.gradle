@@ -18,8 +18,8 @@ android {
         // versionCode 6：改名成長小夥伴 v2.5.0，18 個活動 + 10 個🌱新活動。
         // versionCode 8：v2.5.2 改用固定 release 簽名（android/release.p12），之後可直接覆蓋更新。
         // versionCode 12：v2.5.3 加入 app 內更新通知（AndroidApp 橋）。
-        versionCode 15 // v2.6.1 修新活動關閉後空白頁
-        versionName "2.6.2" // v2.6.1 修新活動關閉後空白頁（versionCode 14）
+        versionCode 16 // v2.6.3 修家長區原生登入偵測 // v2.6.1 修新活動關閉後空白頁
+        versionName "2.6.3" // v2.6.1 修新活動關閉後空白頁（versionCode 14）
     }
 
     signingConfigs {
