@@ -8,7 +8,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ['android/**', 'index.html', 'sen-firebase-sync.js', 'images/**', 'data/**', '.github/workflows/build-android.yml']
+    paths: ['android/**', 'index.html', 'sen-firebase-sync.js', 'icons.js', 'growth-map.js', 'passport.js', 'pain-helper.js', 'growth-phase1-ui.js', 'growth-map.css', 'images/**', 'data/**', '.github/workflows/build-android.yml']
   workflow_dispatch:
 
 permissions:
@@ -30,8 +30,14 @@ jobs:
       - name: Copy web assets into APK (incl. sen-firebase-sync.js)
         run: |
           mkdir -p android/app/src/main/assets
-          cp index.html sen-firebase-sync.js android/app/src/main/assets/
+          cp index.html sen-firebase-sync.js icons.js growth-map.js passport.js pain-helper.js growth-phase1-ui.js growth-map.css android/app/src/main/assets/
           test -f android/app/src/main/assets/sen-firebase-sync.js
+          test -f android/app/src/main/assets/icons.js
+          test -f android/app/src/main/assets/growth-map.js
+          test -f android/app/src/main/assets/passport.js
+          test -f android/app/src/main/assets/pain-helper.js
+          test -f android/app/src/main/assets/growth-phase1-ui.js
+          test -f android/app/src/main/assets/growth-map.css
           ls -lh android/app/src/main/assets/
       - name: Build release APK (fixed signing)
         working-directory: android
