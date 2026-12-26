@@ -203,3 +203,37 @@
   global.SenSync = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
+
+/* v2.6.3: index.html 舊邏輯見 WebView UA 就停用登入掣兼顯示舊提示，冇理原生 bridge。
+   呢段喺家長區持續校正：有 AndroidGoogle.signIn 就啟用掣、收起舊提示、顯示版本；
+   WebView 但冇 bridge（舊 APK）就提示更新。bridge 喺 loadUrl 前注入，輪詢只係防時序。 */
+(function () {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  var VER = "v2.6.3";
+  window.SEN_APP_VERSION = VER;
+  function hasBridge() { try { return !!(window.AndroidGoogle && typeof window.AndroidGoogle.signIn === "function"); } catch (e) { return false; } }
+  function inWebView() { return /; wv\)/.test(navigator.userAgent || ""); }
+  function apply() {
+    var b = hasBridge(), w = inWebView();
+    var btn = document.getElementById("syncLoginBtn");
+    var hint = document.getElementById("syncWebviewHint");
+    var card = document.getElementById("syncCard");
+    var badge = document.getElementById("senVersionBadge");
+    if (card && !badge) { badge = document.createElement("p"); badge.id = "senVersionBadge"; badge.style.cssText = "font-size:.85em;opacity:.75;margin:.4em 0"; card.appendChild(badge); }
+    if (badge) {
+      var t = b ? ("版本 " + VER + "｜App 原生 Google 登入已啟用") : w ? ("版本 " + VER + "（網頁）｜未偵測到 App 原生登入，請更新 App 至 " + VER) : ("版本 " + VER + "｜網頁版");
+      if (badge.textContent !== t) badge.textContent = t;
+    }
+    if (b) {
+      if (btn && btn.disabled) btn.disabled = false;
+      if (hint) { hint.hidden = true; hint.textContent = "App 原生 Google 登入已啟用，㩒「用 Google 登入同步」即可。"; }
+    } else if (w && hint) {
+      hint.hidden = false;
+      hint.textContent = "未偵測到 App 原生登入（可能係舊版 App）。請更新至 " + VER + " 後再登入同步；唔登入照玩。";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  apply();
+  [100, 300, 800, 1500, 3000].forEach(function (ms) { setTimeout(apply, ms); });
+  setInterval(apply, 1000);
+})();
