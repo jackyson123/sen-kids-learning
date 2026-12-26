@@ -1,5 +1,13 @@
 # 成長小夥伴｜兒童發展學習樂園
 
+## v2.6.0（2026-12-26）
+
+- 《成長夥伴地圖》第一期：今日3步成長地圖（熱身→家長重點9類揀最多3→收尾，同日固定、可換同類唔扣分）、低刺激模式、統一完成／星星記錄連舊星遷移（sen-xuexi-v3、sen-xuexi-tools-v1、growth-buddy-extra-v1、sen-bedtime；備份唔刪舊、冪等）、7/28日趨勢。
+- 學習護照：6欄、A4一頁、三語（粵／普／英）、本機儲存，可列印。
+- 唔舒服邊度痛：3步大掣＋練習＋摘要，預設唔儲存；卡通圖示 inline SVG 白底粗線，唔用真相。
+- 主頁／家長區大掣入口，手機 safe-area；唔使登入照玩，舊進度保留。
+- Android：`versionName 2.6.0`／`versionCode 13`，固定簽名可覆蓋更新；新檔（icons.js、growth-map.js、passport.js、pain-helper.js、growth-phase1-ui.js、growth-map.css）入 APK assets。
+
 ## v2.5.6（2026-12-26）
 
 - Firebase 同步：家長專區「Google 登入同步進度」＋登出＋同步狀態（`sen-firebase-sync.js`，growth-buddy-4bb06）；唔登入照本機玩，登入後進度跨裝置合併同步，家長 PIN 唔上傳。App WebView 提示用瀏覽器網頁版登入。
@@ -26,12 +34,13 @@ Free and open-source child-development learning web app for all children, includ
 
 - 🌐 主站：https://sen-kids-learning.vercel.app
 - 📄 備份站（GitHub Pages）：https://jackyson123.github.io/sen-kids-learning/
-- 📱 Android app：去 [GitHub Releases v2.5.6](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.5.6) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
+- 📱 Android app：去 [GitHub Releases v2.6.0](https://github.com/jackyson123/sen-kids-learning/releases/tag/v2.6.0) 下載 APK；原始碼喺呢個 repo 嘅 `android/` 資料夾，資料存喺 app 自己度，清 Chrome 唔會冇。
 
 ## 版本 / Versions
 
+- **v2.6.0**（2026-12-26）— 《成長夥伴地圖》第一期：成長地圖今日3步＋學習護照＋唔舒服邊度痛，唔使登入照玩。
 - **v2.5.6**（2026-12-26）— Firebase Google 登入同步進度（家長專區，唔登入照本機玩）。
-- - **v2.5.5**（2026-12-26）— 識字 85 生字轉 AI 生成簡單卡通圖。
+- **v2.5.5**（2026-12-26）— 識字 85 生字轉 AI 生成簡單卡通圖。
 - **v2.5.4**（2026-12-25）— 識字轉真相（已於 v2.5.5 取代）。
 - **v2.5.3**（2026-12-25）— app 內更新通知（有新版會彈出更新內容，可揀下載或唔更新住）。v2.5.2 用戶要先手動安裝 v2.5.3 一次，之後先會收到新版通知。APK：sen-kids-learning-v2.5.3.apk。
 - **v2.5.2**（2026-12-25）— 固定簽名，之後可直接覆蓋更新；今次需先匯出備份、卸載舊版再安裝。APK：sen-kids-learning-v2.5.2.apk。
