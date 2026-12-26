@@ -146,14 +146,14 @@
     }, 1500);
   }
 
-  function signIn() {
+  global.__nativeGoogleError = function (m) { status(m || "登入未完成，請再試一次。"); }; global.__nativeGoogleIdToken = function (tok) { if (!tok) { status("登入失敗，未能取得憑證，請再試一次。"); return; } status("登入緊…"); loadSdk().then(function () { var cred = fb.authMod.GoogleAuthProvider.credential(tok); return fb.authMod.signInWithCredential(fb.auth, cred); }).then(function (r) { user = r.user; status("已登入，同步緊…"); return downloadAndMerge(); }).catch(function (e) { status("登入未完成，進度保留喺本機（" + (e && e.code ? e.code : "請再試") + "）"); }); }; function signIn() {
     if (isPlaceholder()) { status("同步未設定完成，暫時只存本機"); return Promise.resolve(false); }
     if (isWebView()) {
       // APK WebView 限制：Google 封鎖 WebView 內 OAuth，popup／redirect 都唔可靠。
       // 做法：提示家長用外部瀏覽器開網頁版登入同步；APK 本機進度唔受影響。
       // 若日後要 APK 內登入，要用原生 Google Sign-In 插件攞 idToken 再 signInWithCredential，
       // 唔可以靠 WebView 入面嘅網頁登入流程。
-      status("App 入面唔可以直接用 Google 登入，請用瀏覽器開網頁版登入同步；本機進度照常保存");
+      if (global.AndroidGoogle && global.AndroidGoogle.signIn) { status("開緊 Google 帳戶選擇器…"); try { global.AndroidGoogle.signIn(); } catch (e) { status("登入失敗，請再試一次。"); } return Promise.resolve(true); } status("App 版本太舊，未支援原生登入，請更新 App 或用瀏覽器開網頁版登入同步；本機進度照常保存");
       return Promise.resolve(false);
     }
     return loadSdk().then(function () {
@@ -171,7 +171,7 @@
     });
   }
 
-  function signOut() {
+  function signOut() { try { if (global.AndroidGoogle && global.AndroidGoogle.signOut) global.AndroidGoogle.signOut(); } catch (e) {}
     if (!fb) { user = null; status("未登入，進度只存本機"); return Promise.resolve(); }
     return fb.authMod.signOut(fb.auth).then(function () {
       user = null; status("已登出，進度保留喺本機");
