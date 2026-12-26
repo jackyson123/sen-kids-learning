@@ -4,7 +4,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ['android/**', 'index.html', 'growth-buddy-extra.html', 'sen-firebase-sync.js', 'icons.js', 'growth-map.js', 'passport.js', 'pain-helper.js', 'sw.js', '.github/workflows/build-android.yml']
+    paths: ['android/**', 'index.html', 'growth-buddy-extra.html', 'sen-firebase-sync.js', 'icons.js', 'growth-map.js', 'passport.js', 'pain-helper.js', '.github/workflows/build-android.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,9 +31,7 @@ jobs:
           mkdir -p android/app/src/main/assets
           cp index.html growth-buddy-extra.html sen-firebase-sync.js icons.js growth-map.js passport.js pain-helper.js android/app/src/main/assets/
           test -f android/app/src/main/assets/sen-firebase-sync.js
-          test -f android/app/src/main/assets/icons.js
-          test -f android/app/src/main/assets/growth-map.js
-      - name: Set up Android SDK
+      - name: Check preinstalled Android SDK
         run: ls "$ANDROID_HOME/platforms" && ls "$ANDROID_HOME/build-tools"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -46,7 +44,7 @@ jobs:
         run: gradle assembleRelease --no-daemon
       - name: Rename APK with version
         run: |
-          VER=$(grep -oP "versionName\\s+"\\K[^"]+" android/app/build.gradle)
+          VER=$(grep versionName android/app/build.gradle | cut -d'"' -f2)
           echo "VERSION=$VER" >> $GITHUB_ENV
           cp android/app/build/outputs/apk/release/app-release.apk "sen-kids-learning-v$VER.apk"
           ls -lh "sen-kids-learning-v$VER.apk"
