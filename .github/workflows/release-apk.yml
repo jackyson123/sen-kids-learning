@@ -14,7 +14,7 @@ jobs:
       - name: Download APK artifact from build run
         uses: actions/download-artifact@v4
         with:
-          name: sen-kids-learning-apk
+          name: sen-kids-learning-v2.6.1
           path: artifact
           run-id: 51903267828
           github-token: ${{ secrets.GITHUB_TOKEN }}
