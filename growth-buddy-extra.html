@@ -783,7 +783,7 @@ $('gbxLaunch').addEventListener('click',function(){
 });
 $('gbxClose').addEventListener('click',function(){
   runCleanup();
-  $('gbxOverlay').classList.remove('open');
+  $('gbxOverlay').classList.remove('open');if(window.parent&&window.parent!==window){try{window.parent.postMessage('gbx-close','*');}catch(e){}}
   try{if('speechSynthesis' in window) window.speechSynthesis.cancel();}catch(e){}
 });
 renderStars();renderGrid();
