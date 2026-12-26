@@ -137,7 +137,7 @@ public class MainActivity extends AppCompatActivity {
         webView.addJavascriptInterface(new SpeechBridge(), "AndroidSpeech");
         webView.addJavascriptInterface(new DownloadBridge(), "AndroidDownload");
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTts");
-        webView.addJavascriptInterface(new AppBridge(), "AndroidApp");
+        webView.addJavascriptInterface(new AppBridge(), "AndroidApp"); webView.addJavascriptInterface(new AndroidGoogle(), "AndroidGoogle");
         initTts();
         webView.setWebViewClient(new AppWebViewClient());
         webView.setWebChromeClient(new AppWebChromeClient());
@@ -549,7 +549,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ---------- App 橋（更新通知用）----------
-    private class AppBridge {
+    private static final int RC_GOOGLE = 9001; private GoogleSignInClient googleClient() { GoogleSignInOptions o = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestIdToken("688802814894-0cj1cecufhqi77d7ssppptgtctbe5hgm.apps.googleusercontent.com").requestEmail().build(); return GoogleSignIn.getClient(this, o); } private void googleError(String m) { String js = "window.__nativeGoogleError&&window.__nativeGoogleError(" + JSONObject.quote(m) + ")"; if (webView != null) webView.post(() -> webView.evaluateJavascript(js, null)); } public class AndroidGoogle { @JavascriptInterface public void signIn() { runOnUiThread(() -> { try { startActivityForResult(googleClient().getSignInIntent(), RC_GOOGLE); } catch (Exception e) { googleError("登入失敗，請再試一次。"); } }); } @JavascriptInterface public void signOut() { runOnUiThread(() -> { try { googleClient().signOut(); googleClient().revokeAccess(); } catch (Exception ignored) {} }); } } @Override protected void onActivityResult(int req, int res, Intent data) { super.onActivityResult(req, res, data); if (req != RC_GOOGLE) return; Task<GoogleSignInAccount> t = GoogleSignIn.getSignedInAccountFromIntent(data); try { GoogleSignInAccount a = t.getResult(ApiException.class); String tok = a != null ? a.getIdToken() : null; if (tok == null || tok.isEmpty()) googleError("登入失敗，未能取得憑證，請再試一次。"); else { String js = "window.__nativeGoogleIdToken&&window.__nativeGoogleIdToken(" + JSONObject.quote(tok) + ")"; webView.post(() -> webView.evaluateJavascript(js, null)); } } catch (ApiException e) { int c = e.getStatusCode(); if (c == 12501) googleError("已取消登入。"); else if (c == 7) googleError("登入失敗，請檢查網絡後再試。"); else googleError("登入失敗（錯誤 " + c + "），請再試一次。"); } catch (Exception e) { googleError("登入失敗，請再試一次。"); } } private class AppBridge {
         @JavascriptInterface
         public String getVersionName() {
             try {
