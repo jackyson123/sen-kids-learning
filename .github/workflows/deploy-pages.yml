@@ -22,7 +22,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: 下載 repo
@@ -35,6 +35,16 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # deploy-pages 偶爾會喺上傳完成後即刻查唔到 github-pages artifact（GitHub API 短暫失靈），
+      # 所以失敗都繼續，等一陣再試多次，唔使成個部署變紅要人手重跑。
       - name: 部署去 Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: 等 10 秒等 GitHub 回氣
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 10
+      - name: 部署去 Pages（自動重試）
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
