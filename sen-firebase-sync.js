@@ -209,7 +209,7 @@
    WebView 但冇 bridge（舊 APK）就提示更新。bridge 喺 loadUrl 前注入，輪詢只係防時序。 */
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
-  var VER = "v2.6.3";
+  var VER = "v2.6.4";
   window.SEN_APP_VERSION = VER;
   function hasBridge() { try { return !!(window.AndroidGoogle && typeof window.AndroidGoogle.signIn === "function"); } catch (e) { return false; } }
   function inWebView() { return /; wv\)/.test(navigator.userAgent || ""); }

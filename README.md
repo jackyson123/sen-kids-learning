@@ -1,5 +1,10 @@
 # 成長小夥伴｜兒童發展學習樂園
 
+## v2.6.4（2026-12-30）
+
+- 視覺行事曆加「聽日返學要帶」圖卡模式（`school-bag-cards.js`）：家長揀 16 樣物品大圖卡（功課袋、手冊、水樽、體育服、回條、交費封等，簡單卡通圖），小朋友逐樣打勾執書包、進度顯示、完成慶祝、粵語朗讀跟語言設定；只用新 localStorage key `growth-buddy-schoolbag-v1`，有重新執過同清除全部，現有存檔同功能唔郁，唔上傳資料。
+- Android versionName 2.6.4／versionCode 17，固定簽名可覆蓋更新；build workflow 將 `school-bag-cards.js`（連 `growth-phase1-ui.js`）複製入 APK assets。
+
 ## v2.6.3（2026-12-26）
 
 - 修家長區原生 Google 登入偵測：有 AndroidGoogle bridge 時啟用登入掣、收起舊「內置瀏覽器唔支援」提示，家長區顯示版本 v2.6.3 核對。Android versionName 2.6.3／versionCode 16。

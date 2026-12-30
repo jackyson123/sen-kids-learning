@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.6.4 — 2026-12-30
+
+- 視覺行事曆加「聽日返學要帶」圖卡模式：新增 `school-bag-cards.js`，`index.html` 模組 script 之後引入，模組自己搵「視覺行事曆」插入其後（搵唔到加 main 最尾）。
+- 家長揀 16 樣物品大圖卡，小朋友逐樣打勾、進度、完成慶祝、朗讀跟語言；只寫新 key `growth-buddy-schoolbag-v1`，現有 key 全部唔寫入，唔上傳資料。
+- Android：versionName 2.6.4／versionCode 17，固定簽名可覆蓋更新；workflow paths 同 APK assets 複製加 `school-bag-cards.js`（連之前漏咗嘅 `growth-phase1-ui.js`）。
+
 ## v2.6.3 — 2026-12-26
 
 - 修家長區原生登入偵測（真手機回報）：v2.6.2 已有 AndroidGoogle bridge，但 `index.html` 舊邏輯見 WebView UA 就停用登入掣兼顯示「App內置瀏覽器唔支援Google登入」，冇檢查 bridge，令原生登入㩒唔到。現改為有 `AndroidGoogle.signIn` 先啟用原生登入、收起舊提示；WebView 但冇 bridge（舊 APK）先提示更新。
