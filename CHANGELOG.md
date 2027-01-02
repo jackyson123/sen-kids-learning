@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.9.0 — 2027-01-02
+
+- 《今日有幾多電，一齊行幾遠》第三期：新增 `partner-adventure.js`《拍檔大冒險》、`sentence-builder.js`《句子建築師》，`growth-energy-ui.js` 加兩入口面板，`index.html` 引入兩模組。
+- 拍檔大冒險：同機兩人合作輪流 6 任務、角色互換、共同星星，唔競爭唔淘汰；key `growth-buddy-partner-adventure-v1`。
+- 句子建築師：主語＋動作＋物件圖卡砌句、家長難度、慶祝朗讀、溫和提示；key `growth-buddy-sentence-builder-v1`。
+- 活動數保持 28，現有 key 同功能唔改動。Android versionName 2.9.0／versionCode 20；workflow 未能 push（無 workflows 權限），APK 新模組複製待手動補。
+
 ## v2.8.0 — 2027-01-02
 
 - 《今日有幾多電，一齊行幾遠》第二期：新增 `chat-relay.js`《傾偈接龍小站》、`mistake-repair.js`《小失誤修復站》，`growth-energy-ui.js` 加兩入口面板，`index.html` 引入兩模組。
