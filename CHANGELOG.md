@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.8.0 — 2027-01-02
+
+- 《今日有幾多電，一齊行幾遠》第二期：新增 `chat-relay.js`《傾偈接龍小站》、`mistake-repair.js`《小失誤修復站》，`growth-energy-ui.js` 加兩入口面板，`index.html` 引入兩模組。
+- 傾偈接龍：2–3 人輪流、開場白→回應→追問、家長難度、溫和提示唔扣分、朗讀；key `growth-buddy-chat-relay-v1`。
+- 小失誤修復：情境→四步次序修復→慶祝，唔扣分唔羞辱；key `growth-buddy-mistake-repair-v1`。
+- 活動數保持 28，現有 key 同功能唔改動。Android versionName 2.8.0／versionCode 19；workflow 未能 push（無 workflows 權限），APK 新模組複製待手動補。
+
 ## v2.7.0 — 2027-01-02
 
 - 《今日有幾多電，一齊行幾遠》第一期合併：新增 `energy-battery.js`、`preference-passport.js`、`listen-step.js`、`growth-energy-ui.js`，`index.html` 模組 script 之後引入，主頁成長地圖區之後加三個大掣入口同面板。

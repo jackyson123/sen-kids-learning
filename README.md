@@ -1,5 +1,13 @@
 # 成長小夥伴｜兒童發展學習樂園
 
+## v2.8.0（2027-01-02）
+
+- 《今日有幾多電，一齊行幾遠》第二期：主頁入口加多兩個大掣（`growth-energy-ui.js` 接線，語言跟現有設定，保持 28 活動＋6 工具＋13 packs）。
+- 💬 傾偈接龍小站（`chat-relay.js`）：2–3 人輪流圖卡揀開場白→回應→追問，唔打字；粵／普／英原創句子，家長揀簡單／挑戰，揀錯溫和提示唔扣分，朗讀視乎裝置；只存本機 `growth-buddy-chat-relay-v1` 可清除。
+- 🛠️ 小失誤修復站（`mistake-repair.js`）：生活小失誤情境→跟次序揀停一停、講唔好意思、清理補救、搵大人→慶祝；粵／普／英，唔扣分唔羞辱；只存本機 `growth-buddy-mistake-repair-v1` 可清除。
+- 現有活動、工具、存檔 key 全部唔郁，唔使登入照玩，唔上傳資料。
+- Android versionName 2.8.0／versionCode 19；APK assets 複製新模組需 workflow 更新（GitHub App 無 workflows 權限，待手動加，網頁版不受影響）。
+
 ## v2.7.0（2027-01-02）
 
 - 《今日有幾多電，一齊行幾遠》第一期：主頁加三個大掣入口（`growth-energy-ui.js` 接線，語言跟現有設定）。
