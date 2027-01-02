@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.7.0 — 2027-01-02
+
+- 《今日有幾多電，一齊行幾遠》第一期合併：新增 `energy-battery.js`、`preference-passport.js`、`listen-step.js`、`growth-energy-ui.js`，`index.html` 模組 script 之後引入，主頁成長地圖區之後加三個大掣入口同面板。
+- 能量電池：3 格 check-in、原因／充電圖卡、低電短任務建議、一星期走勢、清除記錄；key `growth-buddy-energy-battery-v1`。
+- 偏好小護照：五類三選一、小朋友／家長標示、一頁卡列印；key `sen-preference-passport-v1`；唔加活動數。
+- 聽一句做一步：一步／兩步指示、大圖卡、溫和提示、星星進度；key `listen-step-progress-v1`；工具區，活動數保持 28。
+- 現有 key 同功能唔寫入唔改動，唔上傳資料。Android versionName 2.7.0／versionCode 18；workflow 未能 push（無 workflows 權限），APK 新模組複製待手動補 workflow。
+
 ## v2.6.4 — 2026-12-30
 
 - 視覺行事曆加「聽日返學要帶」圖卡模式：新增 `school-bag-cards.js`，`index.html` 模組 script 之後引入，模組自己搵「視覺行事曆」插入其後（搵唔到加 main 最尾）。
